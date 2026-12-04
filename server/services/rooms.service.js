@@ -6,6 +6,7 @@ import { startLoop } from '../game/loop.js'
 import { broadcastToRoom, send } from '../utils/socket.js'
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
+import {track } from '../metrics.js'
 
 const { Engine, Events } = Matter
 

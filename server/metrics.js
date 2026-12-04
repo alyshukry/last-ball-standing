@@ -2,6 +2,10 @@
 import pg from 'pg'
 import 'dotenv/config'
 
+///////////////////////////////////////////////////////
+// used to log game metrics for personal cv purposes //
+///////////////////////////////////////////////////////
+
 const { Pool } = pg
 
 const PROJECT = 'last-ball-standing'
