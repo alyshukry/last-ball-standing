@@ -191,11 +191,11 @@ export const startGame = (roomId, ownerId) => {
             try {
                 startRound(room, true)
                 room.timeouts.start = null
+                
+                track('game_started', null, { player_count: room.players.size })
             }
             catch (err) { console.error('Start round error: ' + err) }
         }, countdown)
-
-        track('game_started', null, { player_count: room.players.size })
     }
 }
 
