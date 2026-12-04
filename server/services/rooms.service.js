@@ -194,9 +194,9 @@ export const startGame = (roomId, ownerId) => {
             }
             catch (err) { console.error('Start round error: ' + err) }
         }, countdown)
-    }
 
-    track('game_started', null, { player_count: room.players.length })
+        track('game_started', null, { player_count: room.players.size })
+    }
 }
 
 export const returnRoomToLobby = (roomId, ownerId) => {
