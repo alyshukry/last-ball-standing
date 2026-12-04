@@ -3,7 +3,6 @@ import cors from 'cors'
 import 'dotenv/config'
 import { initSocket } from './socket.js'
 import roomsRouter from './routes/rooms.routes.js'
-import statsRouter from './routes/stats.routes.js'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
@@ -17,7 +16,6 @@ app.use(cors())
 app.use(express.json())
 
 app.use('/rooms', roomsRouter)
-app.use('/stats', statsRouter)
 
 const server = app.listen(PORT, () => {
     console.log('server online listening on port ' + PORT)

@@ -48,6 +48,8 @@ export const createRoom = ({ name, password, arenas }) => {
     setUpRoom(room)
     startLoop(room)
 
+    track('room_created')
+
     return { room: serialize(room), token }
 }
 
@@ -192,6 +194,8 @@ export const startGame = (roomId, ownerId) => {
             catch (err) { console.error('Start round error: ' + err) }
         }, countdown)
     }
+
+    track('game_started')
 }
 
 export const returnRoomToLobby = (roomId, ownerId) => {

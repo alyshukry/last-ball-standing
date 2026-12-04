@@ -1,0 +1,42 @@
+
+import pg from 'pg'
+import 'dotenv/config'
+
+const { Pool } = pg
+
+const PROJECT = 'last-ball-standing'
+
+const pool = process.env.METRICS_DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.METRICS_DATABASE_URL,
+        max: 3,
+        connectionTimeoutMillis: 5000
+    })
+    : null
+
+const tasks = new Set()
+
+async function record(name, value, data) {
+    try {
+        await pool.query(
+            `insert into metrics (project, name, value, data) values ($1, $2, $3, $4)`,
+            [PROJECT, name, value, data ? JSON.stringify(data) : null]
+        )
+    } catch (error) {
+        console.warn('Metrics write failed:', error)
+    }
+}
+
+export function track(name, value = null, data = null) {
+    if (!pool) return
+
+    const task = record(name, value, data)
+
+    tasks.add(task)
+    task.finally(() => tasks.delete(task))
+}
+
+export async function close() {
+    await Promise.allSettled(tasks)
+    await pool?.end()
+}
