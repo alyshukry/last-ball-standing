@@ -6,7 +6,7 @@ import { startLoop } from '../game/loop.js'
 import { broadcastToRoom, send } from '../utils/socket.js'
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
-import {track } from '../metrics.js'
+import { track } from '../metrics.js'
 
 const { Engine, Events } = Matter
 
@@ -196,7 +196,7 @@ export const startGame = (roomId, ownerId) => {
         }, countdown)
     }
 
-    track('game_started')
+    track('game_started', null, { player_count: room.players.length })
 }
 
 export const returnRoomToLobby = (roomId, ownerId) => {
