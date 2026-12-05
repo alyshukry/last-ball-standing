@@ -88,9 +88,18 @@ button#random {
     padding: 0;
 }
 
+button#random {
+    opacity: .85;
+}
+
 button.arrow:hover {
     color: rgb(255, 200, 0);
-    transform: scale(1.25);
+    transform: scale(1.15);
+}
+
+button#random:hover {
+    opacity: 1;
+    transform: scale(1.15);
 }
 
 #join-buttons {
