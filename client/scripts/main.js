@@ -53,8 +53,8 @@ export const SPRITE_SIZE = 64
 const ATLAS_WIDTH = 4
 const ATLAS_HEIGHT = 8
 export const AVATAR_COLORS = 20
-export const AVATAR_EYES = 10
-export const AVATAR_MOUTHS = 11
+export const AVATAR_EYES = 15
+export const AVATAR_MOUTHS = 17
 
 export const renderHtmlBall = (container, color, eyes, mouth, size = `${SPRITE_SIZE}px`) => {
     container.style.position = 'relative'
