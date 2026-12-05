@@ -39,6 +39,23 @@ export const ARENAS = [
             { "x": 800, "y": 160 },
             { "x": 900, "y": 160 }
         ]
+    },
+    {
+        "bodies": [
+            { "shape": "rect", "x": 500, "y": 436, "width": 980, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
+            { "shape": "rect", "x": 610, "y": 220, "width": 240, "height": 24, "options": { "isStatic": 1, "restitution": 0.3, "angle": -0.35 } },
+            { "shape": "rect", "x": 390, "y": 220, "width": 240, "height": 24, "options": { "isStatic": 1, "restitution": 0.3, "angle": 0.35 } },
+            { "shape": "circle", "x": 500, "y": 220 - 6 + 120 * Math.tan(0.35), "radius": 12, "options": { "isStatic": 1, "restitution": 0.3 } },
+            { "shape": "circle", "x": 500, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } },
+            { "shape": "circle", "x": 200, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } },
+            { "shape": "circle", "x": 800, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } }
+        ],
+        "spawns": [
+            { "x": 58, "y": 412 },
+            { "x": 942, "y": 412 },
+            { "x": 130, "y": 412 },
+            { "x": 872, "y": 412 },
+        ]
     }
 ]
 
@@ -53,8 +70,8 @@ export const SPRITE_SIZE = 64
 const ATLAS_WIDTH = 4
 const ATLAS_HEIGHT = 8
 export const AVATAR_COLORS = 20
-export const AVATAR_EYES = 15
-export const AVATAR_MOUTHS = 17
+export const AVATAR_EYES = 18
+export const AVATAR_MOUTHS = 18
 
 export const renderHtmlBall = (container, color, eyes, mouth, size = `${SPRITE_SIZE}px`) => {
     container.style.position = 'relative'
