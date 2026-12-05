@@ -75,7 +75,6 @@ button#random {
     align-items: center;
     flex-direction: column;
 
-
     height: 100%;
 }
 
@@ -87,6 +86,11 @@ button#random {
     border: none;
 
     padding: 0;
+}
+
+button.arrow:hover {
+    color: rgb(255, 200, 0);
+    transform: scale(1.25);
 }
 
 #join-buttons {
