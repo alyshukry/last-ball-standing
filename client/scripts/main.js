@@ -60,6 +60,7 @@ export const renderHtmlBall = (container, color, eyes, mouth, size = `${SPRITE_S
     container.style.position = 'relative'
     container.style.width = size
     container.style.height = size
+    container.innerHTML = ''
 
     const colorElement = document.createElement('div')
     container.appendChild(colorElement)

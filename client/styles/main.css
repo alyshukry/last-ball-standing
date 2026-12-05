@@ -44,7 +44,7 @@ body {
 button {
     font-family: 'grapesoda', "Cause";
     letter-spacing: 1px;
-    font-size: 2rem;
+    font-size: 1.85rem;
     color: white;
     text-shadow:
         3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000,
@@ -55,7 +55,7 @@ button {
     border-style: solid;
     background-color: #0bf2ff;
 
-    padding: .5rem;
+    padding: .35rem;
 
     cursor: pointer;
 }
@@ -66,7 +66,7 @@ button:hover {
 
 input {
     font-family: 'grapesoda', "Cause";
-    font-size: 2rem;
+    font-size: 1.85rem;
 
     border-color: rgb(0, 0, 0, 1);
     border-width: 4px;
@@ -74,7 +74,7 @@ input {
 
     min-width: 0;
 
-    padding: 8px;
+    padding: .35rem;
 }
 
 h1,

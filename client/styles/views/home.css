@@ -5,7 +5,7 @@
 
     gap: .75rem;
 
-    width: 50%;
+    width: 40%;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 
@@ -76,7 +76,7 @@ button#random {
     flex-direction: column;
 
 
-    height: 80%;
+    height: 100%;
 }
 
 button.arrow,
