@@ -36,11 +36,12 @@ body {
     height: 0 !important;
 }
 
-button {
+button, a.button {
     font-family: 'grapesoda', "Cause";
     letter-spacing: 1px;
     font-size: 1.85rem;
     color: white;
+    text-align: center;
     text-shadow:
         3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000,
         3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000;
@@ -55,8 +56,13 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button:hover, a.button:hover {
     border-color: white;
+}
+
+a.button,
+a.button:visited {
+    text-decoration: none;
 }
 
 input {
