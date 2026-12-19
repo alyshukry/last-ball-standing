@@ -132,7 +132,7 @@ const renderRandomBall = (ball, color, size) => {
 const banner = document.querySelector('#banner')
 const img = banner.querySelector('img')
 
-const build = () => {
+const buildBanner = () => {
     const small = matchMedia('(max-width: 1000px)').matches
     if (small) {
         createBannerBalls(banner.querySelector('#single-ball'), 1,
