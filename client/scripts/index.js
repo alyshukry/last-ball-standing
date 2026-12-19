@@ -129,17 +129,18 @@ const renderRandomBall = (ball, color, size) => {
     renderHtmlBall(ball, color, eyes, mouth, size)
 }
 
-createBannerBalls(document.querySelector('#banner #balls-container'), 9, `${document.querySelector('#banner').getBoundingClientRect().width / (9 * 1.5)}px`)
+const banner = document.querySelector('#banner')
+const img = banner.querySelector('img')
 
-const img = document.querySelector('#banner img');
-const init = () => {
-    createBannerBalls(
-        document.querySelector('#banner #single-ball'),
-        1,
-        `${img.getBoundingClientRect().height * .95}px`,
-        [5]
-    )
+const build = () => {
+    const small = matchMedia('(max-width: 1000px)').matches
+    if (small) {
+        createBannerBalls(banner.querySelector('#single-ball'), 1,
+            `${img.getBoundingClientRect().height * .95}px`, [5])
+    } else {
+        createBannerBalls(banner.querySelector('#balls-container'), 9,
+            `${banner.getBoundingClientRect().width / (9 * 1.5)}px`)
+    }
 }
-if (img.complete && img.naturalHeight > 0) init()
-else img.addEventListener('load', init, { once: true })
-// on safari first load has #single-ball in correct size then reloads makes the ball tiny, clicking on the ball turns it red and should be green
+
+new ResizeObserver(build).observe(banner)

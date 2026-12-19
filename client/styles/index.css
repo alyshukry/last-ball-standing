@@ -179,4 +179,6 @@ button#random:hover {
 
 footer {
     color: white;
+    margin: 0 2.5rem 0 2.5rem;
+    text-align: center;
 }
