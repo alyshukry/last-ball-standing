@@ -143,4 +143,4 @@ const buildBanner = () => {
     }
 }
 
-new ResizeObserver(build).observe(banner)
+new ResizeObserver(buildBanner).observe(banner)
