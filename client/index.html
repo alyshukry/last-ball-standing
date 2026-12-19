@@ -4,55 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Ball Standing!</title>
     <link rel="stylesheet" href="./styles/main.css">
     <link rel="stylesheet" href="./styles/index.css">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <main>
         <div id="banner">
-            <img src="./assets/banner.gif" alt="Last ball standing banner" id="image">
-            <div id="balls-container"></div>
-            <div id="single-ball"></div>
+            <img src="./assets/banner.gif" alt="Last Ball Standing banner">
+            <div id="banner-balls-container"></div>
+            <div id="single-banner-ball-container"></div>
         </div>
         <div id="setup-panel">
-            <input type="text" id="username" placeholder="Enter your name">
+            <input type="text" id="username" placeholder="Enter your name" aria-label="Username">
             <div id="avatar-customization">
-                <div class="arrows">
-                    <button class="arrow left eyes">‹</button>
-                    <button class="arrow left mouth">‹</button>
-                    <button class="arrow left color">‹</button>
+                <div class="arrows" role="group" aria-label="Previous avatar part">
+                    <button type="button" class="arrow" data-part="eyes" data-dir="-1"
+                        aria-label="Previous eyes">‹</button>
+                    <button type="button" class="arrow" data-part="mouth" data-dir="-1"
+                        aria-label="Previous mouth">‹</button>
+                    <button type="button" class="arrow" data-part="color" data-dir="-1"
+                        aria-label="Previous color">‹</button>
                 </div>
-                <div class="ball-preview" id="ball-preview" style="position: relative; width: 7rem; height: 7rem;">
-                    <div
-                        style="position: absolute; top: 0px; left: 0px; width: 7rem; height: 7rem; background-size: calc(28rem) calc(56rem); image-rendering: pixelated; background-image: url(&quot;/assets/avatar/colors.gif&quot;); background-position: calc(-7rem) calc(-21rem);">
-                    </div>
-                    <div
-                        style="position: absolute; top: 0px; left: 0px; width: 7rem; height: 7rem; background-size: calc(28rem) calc(56rem); image-rendering: pixelated; background-image: url(&quot;/assets/avatar/eyes.gif&quot;); background-position: calc(0rem) calc(-7rem);">
-                    </div>
-                    <div
-                        style="position: absolute; top: 0px; left: 0px; width: 7rem; height: 7rem; background-size: calc(28rem) calc(56rem); image-rendering: pixelated; background-image: url(&quot;/assets/avatar/mouths.gif&quot;); background-position: calc(-14rem) calc(-21rem);">
-                    </div>
+                <div id="ball-preview"></div>
+                <div class="arrows" role="group" aria-label="Next avatar part">
+                    <button type="button" class="arrow" data-part="eyes" data-dir="1" aria-label="Next eyes">›</button>
+                    <button type="button" class="arrow" data-part="mouth" data-dir="1"
+                        aria-label="Next mouth">›</button>
+                    <button type="button" class="arrow" data-part="color" data-dir="1"
+                        aria-label="Next color">›</button>
                 </div>
-                <div class="arrows">
-                    <button class="arrow right eyes">›</button>
-                    <button class="arrow right mouth">›</button>
-                    <button class="arrow right color">›</button>
-                </div>
-                <button id="random">
-                    <img src="./assets/die.gif" alt="A die" id="die">
+                <button type="button" id="randomize-avatar" aria-label="Randomize avatar">
+                    <img src="./assets/die.gif" alt="" id="randomize-icon">
                 </button>
             </div>
-            <div id="join-buttons">
-                <button id="join-room">Play!</button>
-                <button id="create-room" type="button">Create room</button>
+            <div id="action-buttons">
+                <button type="button" id="play">Play!</button>
+                <button type="button" id="create-room">Create room</button>
             </div>
         </div>
-        <footer>This game is open-source. Feel free to contribute. <a
-                href="https://github.com/alyshukry/last-ball-standing">Click here</a></footer>
+        <footer>
+            This game is open-source. Feel free to contribute.
+            <a href="https://github.com/alyshukry/last-ball-standing">View the source on GitHub</a>
+        </footer>
     </main>
-    <script src="./scripts/main.js" type="module"></script>
     <script src="./scripts/index.js" type="module"></script>
 </body>
 

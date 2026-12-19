@@ -1,0 +1,1 @@
+export const randomIndex = (max) => Math.floor(Math.random() * max)

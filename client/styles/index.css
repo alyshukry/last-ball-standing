@@ -13,17 +13,17 @@
     margin-bottom: 2rem;
 }
 
-#banner #image {
+#banner img {
     width: 100%;
 }
 
-#banner #balls-container {
+#banner #banner-balls-container {
     display: flex;
     justify-content: space-between;
     width: 90%;
 }
 
-#banner #single-ball {
+#banner #single-banner-ball-container {
     display: none;
 }
 
@@ -33,29 +33,29 @@
         width: 70%;
     }
 
-    #banner #image {
+    #banner img {
         content: url("../assets/banner_small.gif");
         max-height: 5rem;
         width: auto;
         height: 5rem;
     }
 
-    #banner #balls-container {
+    #banner #banner-balls-container {
         display: none;
         width: 0;
         height: 0;
     }
 
-    #banner #single-ball {
+    #banner #single-banner-ball-container {
         display: block;
     }
 }
 
-#balls-container .ball, #single-ball {
+#banner-balls-container .ball, #single-banner-ball-container {
     transition: transform .05s ease;
 }
 
-#balls-container .ball:hover, #single-ball:hover {
+#banner-balls-container .ball:hover, #single-banner-ball-container:hover {
     transform: scale(1.125);
     cursor: pointer;
 }
@@ -92,7 +92,7 @@
     padding: 0 2.5rem 0 2.5rem;
 }
 
-button#random {
+button#randomize-avatar {
     position: absolute;
     top: 0;
     right: 0;
@@ -110,7 +110,7 @@ button#random {
 }
 
 button.arrow,
-button#random {
+button#randomize-avatar {
     font-size: 2.5rem;
 
     background: none;
@@ -119,7 +119,7 @@ button#random {
     padding: 0;
 }
 
-button#random {
+button#randomize-avatar {
     opacity: .85;
 }
 
@@ -128,12 +128,12 @@ button.arrow:hover {
     transform: scale(1.15);
 }
 
-button#random:hover {
+button#randomize-avatar:hover {
     opacity: 1;
     transform: scale(1.15);
 }
 
-#join-buttons {
+#action-buttons {
     display: flex;
     flex-direction: column;
     gap: .75rem;
@@ -141,7 +141,7 @@ button#random:hover {
     width: 100%;
 }
 
-#join-room {
+#play {
     background-color: #30ff00;
 }
 
