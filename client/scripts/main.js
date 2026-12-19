@@ -2,7 +2,6 @@ export const API_URL = window.location.hostname === 'localhost'
     ? `localhost:${window.location.port || 8000}`
     : `${window.location.hostname}${window.location.port ? `:${window.location.port}` : ''}`
 
-const views = ['home', 'rooms', 'lobby', 'game']
 
 export const ARENAS = [
     {
@@ -58,13 +57,6 @@ export const ARENAS = [
         ]
     }
 ]
-
-export const showView = (view) => {
-    views.forEach(v => document.querySelector(`.view#${v}`).classList.add('hidden'))
-    document.querySelector(`.view#${view}`).classList.remove('hidden')
-}
-
-showView('home')
 
 export const SPRITE_SIZE = 64
 const ATLAS_WIDTH = 4
