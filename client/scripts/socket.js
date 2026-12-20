@@ -4,23 +4,31 @@ import { showView, API_URL } from './main.js'
 export let ws
 
 export const connectToRoom = (room, token = null, password = null, color, eyes, mouth, username) => {
-    const wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
-    ws = new WebSocket(wsProtocol + '//' + API_URL)
-    setUpWs(ws)
+    return new Promise((resolve, reject) => {
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+        ws = new WebSocket(wsProtocol + '//' + API_URL)
+        setUpWs(ws)
 
-    ws.onopen = () => {
-        console.log('hi')
-        ws.send(JSON.stringify({
-            type: 'join_room',
-            room,
-            token,
-            password,
-            color,
-            eyes,
-            mouth,
-            username
-        }))
-    }
+        ws.onopen = () => {
+            console.log('hi')
+            ws.send(JSON.stringify({
+                type: 'join_room',
+                room,
+                token,
+                password,
+                color,
+                eyes,
+                mouth,
+                username
+            }))
+            resolve(true)
+        }
+
+        ws.onerror = () => {
+            reject(new Error('Could not connect'))
+        }
+    })
+
 }
 
 const setUpWs = (ws) => {

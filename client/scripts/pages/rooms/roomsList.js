@@ -1,5 +1,5 @@
-import { API_URL } from '../main.js'
-import { connectToRoom } from '../socket.js'
+import { API_URL } from '../../main.js'
+import { joinRoom } from './join.js'
 
 const roomsList = document.querySelector('ul#rooms-list')
 
@@ -50,17 +50,8 @@ async function displayRooms() {
         }
     }
 }
-displayRooms()
-setInterval(displayRooms, 2500)
 
-export const joinRoom = (id, token = null, password = null) => {
-    connectToRoom(
-        id,
-        token,
-        password,
-        localStorage.getItem('color') || 0,
-        localStorage.getItem('eyes') || 0,
-        localStorage.getItem('mouth') || 0,
-        localStorage.getItem('username')
-    )
+export const initRoomsList = () => {
+    displayRooms()
+    setInterval(displayRooms, 2500)
 }
