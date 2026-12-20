@@ -1,6 +1,6 @@
-import { initControls } from './pages/game/controls.js'
-import { initLobby } from './pages/game/lobby.js'
-import { initWinScreen } from './pages/game/winScreen.js'
+import { initControls } from './controls.js'
+import { initLobby } from './lobby.js'
+import { initWinScreen } from './winScreen.js'
 import { connectToRoom } from './socket.js'
 
 initLobby()
