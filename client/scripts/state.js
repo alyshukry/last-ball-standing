@@ -4,6 +4,7 @@ export const state = {
     prevState: {},
     currentState: {},
     playersInfo: {},
+    arena: [],
     lastUpdate: Date.now(),
     spawns: [],
     myId: null,

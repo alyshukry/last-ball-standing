@@ -7,7 +7,7 @@ canvas {
     image-rendering: crisp-edges;
 }
 
-#game.view {
+#game {
     position: relative;
 }
 
@@ -44,6 +44,33 @@ canvas {
 }
 
 #player-wins li {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: .5rem;
+
+    color: white;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-shadow:
+        3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000,
+        3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000;
+}
+
+#players-list {
+    display: flex;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 1rem;
+}
+
+#players-list li {
     list-style: none;
 
     display: flex;

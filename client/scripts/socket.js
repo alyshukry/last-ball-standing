@@ -1,5 +1,5 @@
 import { emit, on } from './events.js'
-import { showView, API_URL } from './main.js'
+import { API_URL } from './main.js'
 
 export let ws
 

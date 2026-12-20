@@ -1,7 +1,4 @@
-import { state } from '../state.js'
-import { ws } from '../socket.js'
-import { on } from '../events.js'
-import { renderHtmlBall } from '../main.js'
+import { state } from '../../state.js'
 
 const canvas = document.querySelector('#game-canvas')
 const ctx = canvas.getContext('2d')
@@ -32,7 +29,7 @@ const drawSprite = (atlas, index, x, y) => {
     ctx.drawImage(img, col * 64, row * 64, 64, 64, x - 24, y - 24, 48, 48)
 }
 
-const rectTiles = loadImage('../../assets/arena/rect.png')
+const rectTiles = loadImage('/assets/arena/rect.png')
 const circleSprites = {
     8: loadImage('/assets/arena/circle8.png'),
     12: loadImage('/assets/arena/circle12.png'),
@@ -97,7 +94,7 @@ function render() {
     ctx.save()
     ctx.scale(canvas.width / state.worldDimensions.width, canvas.height / state.worldDimensions.height)
 
-    for (const body of state.arena) renderBody(body)
+    for (const body of state.arena || []) renderBody(body)
 
     for (const [id, player] of Object.entries(state.currentState.players || {})) {
         const prev = state.prevState.players?.[id]
@@ -126,72 +123,13 @@ function render() {
     }
 
     ctx.restore()
-    requestAnimationFrame(render)
+    animationId = requestAnimationFrame(render)
 }
 
-export const startRender = () => { render() }
-export const stopRender = () => { cancelAnimationFrame(animationId) }
-
-const keyMap = { w: true, a: true, s: true, d: true, ' ': true }
-const keysPressed = new Set()
-
-setInterval(() => {
-    let x = 0, y = 0
-    if (keysPressed.has('w')) y -= 1
-    if (keysPressed.has('s')) y += 1
-    if (keysPressed.has('a')) x -= 1
-    if (keysPressed.has('d')) x += 1
-
-    if ((x !== 0 || y !== 0) && ws?.readyState === WebSocket.OPEN)
-        ws.send(JSON.stringify({ type: 'input', x, y }))
-}, 1000 / 60)
-
-window.addEventListener('keydown', (e) => {
-    const key = e.key.toLowerCase()
-    if (keyMap[key]) keysPressed.add(key)
-    if (key === ' ') {
-        ws.send(JSON.stringify({ type: 'input', move: 'jump' }))
-    }
-})
-window.addEventListener('keyup', (e) => keysPressed.delete(e.key.toLowerCase()))
-
-const returnToLobbyButton = document.querySelector('button#return-to-lobby')
-returnToLobbyButton.addEventListener('click', () => ws.send(JSON.stringify({ type: 'return_room_to_lobby' })))
-
-const winScreen = document.querySelector('#win-screen')
-const winText = document.querySelector('#win-screen h1')
-const winnerAvatar = document.querySelector('#winner-avatar')
-const playerWins = document.querySelector('#player-wins')
-
-on('round_end', (data) => {
-    const winner = state.playersInfo[data.winner]
-
-    renderHtmlBall(winnerAvatar, winner?.color || 17, winner?.eyes || 8, winner?.mouth || 3, '8rem')
-
-    winText.textContent = winner ? winner.username + ' wins!' : 'No one wins.'
-    winScreen.classList.remove('hidden')
-
-    const winEntries = Array.isArray(data.wins) ? data.wins : Object.entries(data.wins ?? {})
-    playerWins.innerHTML = ''
-    for (const [id, wins] of winEntries) {
-        const playerElement = document.createElement('li')
-        const playerBallElement = document.createElement('div')
-        const playerWinCount = document.createElement('p')
-        playerWins.appendChild(playerElement)
-        playerElement.appendChild(playerBallElement)
-        playerElement.appendChild(playerWinCount)
-
-        const player = state.playersInfo[id]
-        renderHtmlBall(playerBallElement, player?.color, player?.eyes, player?.mouth, '4rem')
-        playerWinCount.innerText = wins
-    }
-})
-
-on('round_start', () => {
-    winScreen.classList.add('hidden')
-    startRender()
-})
-
-on('back_to_lobby', () => stopRender())
-
-on('ownership_update', (data) => { data.is_owner ? returnToLobbyButton.classList.remove('hidden') : returnToLobbyButton.classList.add('hidden') })
+export const startRender = () => {
+    if (animationId === null) render()
+}
+export const stopRender = () => {
+    if (animationId !== null) cancelAnimationFrame(animationId)
+    animationId = null
+}

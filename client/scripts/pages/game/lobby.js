@@ -1,7 +1,7 @@
-import { on } from '../events.js'
-import { renderHtmlBall, showView } from '../main.js'
-import { ws } from '../socket.js'
-import { state } from '../state.js'
+import { on } from '../../events.js'
+import { renderHtmlBall } from '../../main.js'
+import { ws } from '../../socket.js'
+import { state } from '../../state.js'
 
 let countdownInterval = null
 const countdownElement = document.querySelector('#start-game-countdown')
@@ -53,39 +53,41 @@ const renderPlayers = () => {
     }
 }
 
-document.querySelector('button#start-game').addEventListener('click', () => {
-    ws.send(JSON.stringify({
-        type: 'start_game'
-    }))
-})
+const showView = (view) => {
+    document.querySelectorAll('main').forEach((main) => {
+        main.classList.toggle('hidden', main.id !== view)
+    })
+}
 
-on('joined', () => {
-    showView('lobby')
-    renderPlayers()
-})
+export const initLobby = () => {
+    document.querySelector('button#start-game').addEventListener('click', () => {
+        ws.send(JSON.stringify({ type: 'start_game' }))
+    })
 
-on('player_info', () => renderPlayers())
+    on('joined', () => {
+        showView('lobby')
+        renderPlayers()
+    })
 
-on('player_left', () => renderPlayers())
+    on('player_info', renderPlayers)
+    on('player_left', renderPlayers)
 
-on('back_to_lobby', () => {
-    countdownElement.innerText = 'Waiting for owner to start...'
-    showView('lobby')
-    renderPlayers()
-})
-on('round_start', () => showView('game'))
+    on('back_to_lobby', () => {
+        if (countdownElement) countdownElement.innerText = 'Waiting for owner to start...'
+        showView('lobby')
+        renderPlayers()
+    })
 
-on('ownership_update', (data) => {
-    const isOwner = data.is_owner
+    on('round_start', () => showView('game'))
 
-    const startGameButton = document.querySelector('button#start-game')
-    isOwner ? startGameButton.classList.remove('hidden') : startGameButton.classList.add('hidden')
-})
+    on('ownership_update', (data) => {
+        document.querySelector('button#start-game').classList.toggle('hidden', !data.is_owner)
+    })
 
-on('start_game_countdown', (data) => {
-    startGameCountdown(data.duration)
-})
+    on('start_game_countdown', (data) => startGameCountdown(data.duration))
 
-on('kicked', (data) => {
-    showView('home')
-})
+    on('kicked', () => {
+        sessionStorage.removeItem('roomJoinData')
+        window.location.href = './index.html'
+    })
+}

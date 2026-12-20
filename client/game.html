@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Ball Standing!</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/game.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="hidden" id="lobby">
+        <ul id="players-list"></ul>
+        <p id="start-game-countdown">Waiting for owner to start...</p>
+        <button id="start-game" class="hidden">Start game</button>
+    </main>
+    <main class="hidden" id="game">
+        <div id="win-screen" class="hidden">
+            <div id="winner-avatar"></div>
+            <h1 id="winner-username"></h1>
+            <ul id="player-wins"></ul>
+            <button id="return-to-lobby" class="hidden">Return room to lobby</button>
+        </div>
+        <canvas id="game-canvas" width="1500" height="750"></canvas>
+    </main>
+    <script src="./scripts/game.js" type="module"></script>
+</body>
+
+</html>
