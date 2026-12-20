@@ -10,7 +10,6 @@ export const connectToRoom = (room, token = null, password = null, color, eyes, 
         setUpWs(ws)
 
         ws.onopen = () => {
-            console.log('hi')
             ws.send(JSON.stringify({
                 type: 'join_room',
                 room,

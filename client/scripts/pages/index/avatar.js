@@ -1,6 +1,5 @@
 import { renderHtmlBall, AVATAR_COLORS, AVATAR_EYES, AVATAR_MOUTHS } from '../../main.js'
 import { randomIndex } from '../../utils.js'
-// import { showView } from '...'
 
 const AVATAR_LIMITS = { color: AVATAR_COLORS, eyes: AVATAR_EYES, mouth: AVATAR_MOUTHS }
 
