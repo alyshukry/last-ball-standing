@@ -24,3 +24,5 @@ if (!joinData) {
         window.location.replace('./rooms.html')
     }
 }
+
+on('error', () => window.location.replace('./rooms.html'))
