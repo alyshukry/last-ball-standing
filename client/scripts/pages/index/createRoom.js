@@ -1,6 +1,5 @@
 import { API_URL, ARENAS } from '../../main.js'
-// import { joinRoom } from '...'
-// import { showView } from '...'
+import { joinRoom } from '../rooms/join.js'
 
 const renderCreateRoomButton = () => {
     const button = document.createElement('button')
@@ -59,8 +58,6 @@ const renderCreateRoomForm = () => {
 }
 
 export const initCreateRoom = () => {
-    document.querySelector('#play').addEventListener('click', () => showView('rooms'))
-
     const actionButtons = document.querySelector('#action-buttons')
     actionButtons.replaceChild(renderCreateRoomButton(), actionButtons.querySelector('#create-room'))
 }

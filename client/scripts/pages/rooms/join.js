@@ -1,22 +1,17 @@
-
-import { connectToRoom } from '../../socket.js'
-
-
-
-export const joinRoom = async (id, token = null, password = null) => {
+export const joinRoom = (id, token = null, password = null) => {
     try {
-        await connectToRoom(
-            id,
+        sessionStorage.setItem('roomJoinData', JSON.stringify({
+            room: id,
             token,
             password,
-            localStorage.getItem('color') || 0,
-            localStorage.getItem('eyes') || 0,
-            localStorage.getItem('mouth') || 0,
-            localStorage.getItem('username')
-        )
-        window.location.href = 'game.html'
+            color: localStorage.getItem('color') || 0,
+            eyes: localStorage.getItem('eyes') || 0,
+            mouth: localStorage.getItem('mouth') || 0,
+            username: localStorage.getItem('username')
+        }))
+        window.location.href = './game.html'
     }
-    catch (err) {
-        console.log('error')
+    catch (error) {
+        console.error(error)
     }
 }
