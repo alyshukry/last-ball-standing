@@ -26,6 +26,20 @@
             <button id="return-to-lobby" class="hidden">Return room to lobby</button>
         </div>
         <canvas id="game-canvas" width="1500" height="750"></canvas>
+        <div id="touch-controls" class="hidden">
+            <div id="dpad">
+                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move up-left" draggable="false" class="control-button" data-x="-1" data-y="-1" style="transform: rotate(-90deg)">
+                <img src="./assets/touch_control_arrow_straight.png" alt="Move up" draggable="false" class="control-button" data-x="0" data-y="-1">
+                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move up-right" draggable="false" class="control-button" data-x="1" data-y="-1">
+                <img src="./assets/touch_control_arrow_straight.png" alt="Move left" draggable="false" class="control-button" data-x="-1" data-y="0" style="transform: rotate(-90deg)">
+                <span></span>
+                <img src="./assets/touch_control_arrow_straight.png" alt="Move right" draggable="false" class="control-button" data-x="1" data-y="0" style="transform: rotate(90deg)">
+                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move down-left" draggable="false" class="control-button" data-x="-1" data-y="1" style="transform: rotate(180deg)">
+                <img src="./assets/touch_control_arrow_straight.png" alt="Move down" draggable="false" class="control-button" data-x="0" data-y="1" style="transform: rotate(180deg)">
+                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move down-right" draggable="false" class="control-button" data-x="1" data-y="1" style="transform: rotate(90deg)">
+            </div>
+            <span id="jump-control" class="control-button"><p>jump</p></span>
+        </div>
     </main>
     <script src="./scripts/pages/game/main.js" type="module"></script>
 </body>
