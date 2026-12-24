@@ -5,7 +5,7 @@ const BANNER_BALL_COUNT = 9
 const BANNER_BALL_SCALE = 1.5
 const COMPACT_BALL_SCALE = 0.95
 const COMPACT_BREAKPOINT = '(max-width: 1000px)' // keep in sync with the CSS media query
-const DEFAULT_BANNER_COLORS = [0, 2, 4, 6, 8, 9, 11, 13, 15]
+const DEFAULT_BANNER_COLORS = [0, 2, 4, 5, 7, 9, 11, 13, 15]
 
 const renderRandomBall = (ball, color, size) => {
     renderHtmlBall(ball, color, randomIndex(AVATAR_EYES), randomIndex(AVATAR_MOUTHS), size)
