@@ -1,5 +1,6 @@
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
+import { logger } from '../utils/logger.js'
 import { send, broadcastToRoom } from '../utils/socket.js'
 import { BALL_RADIUS } from './constants.js'
 import Matter from 'matter-js'

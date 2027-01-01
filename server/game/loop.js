@@ -2,6 +2,7 @@ import { update } from './world.js'
 import { send } from '../utils/socket.js'
 import { killOutOfBounds } from './round.js'
 import { getSocketServer } from '../socket.js'
+import { logger } from '../utils/logger.js'
 
 export const startLoop = (room) => {
     let tick = 0
