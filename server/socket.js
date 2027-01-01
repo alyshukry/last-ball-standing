@@ -66,7 +66,7 @@ export const initSocket = (server) => {
             } catch (err) {
                 const context = { playerId: ws.id, roomId: ws.room }
                 if (err instanceof AppError) logger.warn({ ...context, code: err.code }, err.message)
-                else logger.error({ ...context }, `${err.message}`)
+                else logger.error({ ...context, err }, 'FAILED close connection')
             }
         })
     })
