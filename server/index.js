@@ -21,11 +21,14 @@ app.use(express.json())
 app.use(pinoHttp({
     logger,
     serializers: {
-        req: (req) => ({ method: req.method, url: req.url, query: req.query, params: req.params, socketAddress: `${req.remoteAddress}:${req.remotePort}`, body: req.raw.body }),
-        res: (res) => ({ statusCode: res.statusCode })
+        req: (req) => ({
+            method: req.method,
+            url: req.path,
+            socketAddress: req.socket?.remoteAddress ?? req.ip ?? 'unknown'
+        }), res: (res) => ({ statusCode: res.statusCode })
     },
-    customSuccessMessage: (req, res, time) => `${req.method} ${req.originalUrl} ${res.statusCode} ${time}ms ${req.socket.remoteAddress}:${req.socket.remotePort}`,
-    customErrorMessage: (req, res, err) => `${req.method} ${req.originalUrl} ${res.statusCode} ${err.message} ${req.socket.remoteAddress}:${req.socket.remotePort}`
+    customSuccessMessage: (req, res, time) => `${req.method} ${req.path} ${res.statusCode} ${time}ms ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`,
+    customErrorMessage: (req, res, err) => `${req.method} ${req.path} ${res.statusCode} ${err.message} ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`
 }))
 
 app.use('/rooms', roomsRouter)
