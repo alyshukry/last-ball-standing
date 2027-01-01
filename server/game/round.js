@@ -2,6 +2,7 @@ import { send, broadcastToRoom } from '../utils/socket.js'
 import { getSocketServer } from '../socket.js'
 import { BALL_RADIUS, WORLD_HEIGHT } from './constants.js'
 import { buildArena, killPlayer, revivePlayer } from './world.js'
+import { logger } from '../utils/logger.js'
 
 export const killOutOfBounds = (room, id) => {
     if (room.round.status !== 'PLAYING') return
@@ -12,6 +13,7 @@ export const killOutOfBounds = (room, id) => {
     if (player.ball.position.y > WORLD_HEIGHT + BALL_RADIUS * 2) {
         killPlayer(room, id)
         checkRound(room)
+        logger.debug({ room: room.id, playerId: id }, 'DEAD player')
     }
 }
 
@@ -50,6 +52,8 @@ export const endRound = (room) => {
         }
         catch (err) { console.error('Start round error: ' + err) }
     }, 5000)
+
+    logger.info({ room: room.id, playerCount: room.players.size, winner: winner ? winner.id : null }, 'END round')
 }
 
 export const startRound = (room, ignorePlayerCount = false) => {
@@ -65,6 +69,8 @@ export const startRound = (room, ignorePlayerCount = false) => {
         broadcastToRoom(room.id, {
             type: 'round_start'
         })
+
+        logger.info({ room: room.id, playerCount: room.players.size }, 'START round')
     }
     else returnToLobby(room)
 }

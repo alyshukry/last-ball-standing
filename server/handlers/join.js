@@ -2,17 +2,19 @@ import { WORLD_HEIGHT, WORLD_WIDTH } from '../game/constants.js'
 import { addPlayerToRoom, getFullRoom, verifyOwnerToken } from '../services/rooms.service.js'
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
+import { logger } from '../utils/logger.js'
 import { send } from '../utils/socket.js'
-import { randomUUID } from 'crypto'
 
-export const handleJoin = async (ws, data) => {
-    ws.id = randomUUID()
+export const handleJoin = (ws, data) => {
     ws.room = data.room
 
     ws.token = data.token
     if (data.token) {
         const isOwner = verifyOwnerToken(ws.room, ws.id, data.token)
-        if (!isOwner) send(ws, { type: 'ownership_error', error: 'Incorrect room token' })
+        if (!isOwner) {
+            send(ws, { type: 'ownership_error', error: 'Incorrect room token' })
+            logger.warn({ token: data.token, playerId: ws.id, room: ws.room }, 'INVALID room token')
+        }
     }
 
     if (!data.username) data.username = ['Red ', 'Orange ', 'Yellow ', 'Green ', 'Blue ', 'Purple ', 'Pink '][Math.floor(Math.random() * 7)] + ['Cat', 'Dog', 'Dolphin', 'Frog', 'Parrot', 'Hawk', 'Snake', 'Flamingo', 'Elephant', 'Giraffe'][Math.floor(Math.random() * 10)]
@@ -30,5 +32,7 @@ export const handleJoin = async (ws, data) => {
                 const player = getFullRoom(ws.room).players.get(client.id)
                 send(ws, { type: 'player_info', id: client.id, color: player.color, eyes: player.eyes, mouth: player.mouth, username: player.username })
             }
+
+        logger.info({ playerId: ws.id, roomId: ws.room }, 'JOIN room')
     }
 }

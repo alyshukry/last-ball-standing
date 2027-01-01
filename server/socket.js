@@ -1,4 +1,5 @@
 import { WebSocketServer } from 'ws'
+import { randomUUID } from 'crypto'
 import { send, parse } from './utils/socket.js'
 import { handleInput } from './handlers/input.js'
 import { handleJoin } from './handlers/join.js'
@@ -6,17 +7,23 @@ import { handleKick } from './handlers/kick.js'
 import { handleStartGame } from './handlers/startGame.js'
 import { removePlayerFromRoom } from './services/rooms.service.js'
 import { handleReturnToLobby } from './handlers/returnToLobby.js'
+import { logger } from './utils/logger.js'
+import { AppError } from './utils/errors.js'
 
 let wss
 export const initSocket = (server) => {
     wss = new WebSocketServer({ server })
 
     wss.on('connection', (ws) => {
+        ws.id = randomUUID()
+        logger.info({ playerId: ws.id }, 'OPEN connection')
 
         ws.on('message', (data) => {
             let parsed
             try {
                 parsed = parse(data)
+                const level = parsed.type === 'input' ? 'trace' : 'debug'
+                logger[level]({ playerId: ws.id, type: parsed.type }, '<-')
 
                 switch (parsed.type) {
                     case 'join_room':
@@ -36,17 +43,25 @@ export const initSocket = (server) => {
                         break
                 }
             } catch (err) {
+                const context = { playerId: ws.id, roomId: ws.room, type: parsed?.type }
+
+                if (err instanceof AppError) logger.warn({ ...context, code: err.code }, err.message)
+                else logger.error({ ...context, err }, 'message handling failed')
+
                 send(ws, { type: 'error', error: err.message, code: err.code })
-                console.error(err)
                 if (err.fatal) ws.close(4000, err.code || 'fatal_error')
             }
         })
 
         ws.on('close', () => {
             try {
+                logger.info({ playerId: ws.id, roomId: ws.room }, 'CLOSE connection')
+                if (!ws.room) return
                 removePlayerFromRoom(ws.room, ws.id)
             } catch (err) {
-                console.error('Error on close:', err)
+                const context = { playerId: ws.id, roomId: ws.room }
+                if (err instanceof AppError) logger.warn({ ...context }, `${err.message}`)
+                else logger.error({ ...context }, `${err.message}`)
             }
         })
     })

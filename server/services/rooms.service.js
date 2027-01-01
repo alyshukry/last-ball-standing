@@ -7,6 +7,7 @@ import { broadcastToRoom, send } from '../utils/socket.js'
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
 import { track } from '../metrics.js'
+import { logger } from '../utils/logger.js'
 
 const { Engine, Events } = Matter
 
@@ -49,9 +50,12 @@ export const createRoom = ({ name, password, arenas }) => {
     setUpRoom(room)
     startLoop(room)
 
+    const serializedRoom = serialize(room)
+
+    logger.info({ room: serializedRoom }, 'CREATE room')
     track('room_created')
 
-    return { room: serialize(room), token }
+    return { room: serializedRoom, token }
 }
 
 export const getRooms = () => Array.from(rooms.values()).map(serialize)
@@ -64,6 +68,8 @@ export const deleteRoom = (roomId) => {
     Object.values(room.timeouts).forEach(clearTimeout)
 
     rooms.delete(roomId)
+
+    logger.info({ roomId: roomId }, 'DELETE room')
 }
 
 const serialize = (room) => ({
@@ -125,6 +131,7 @@ export const removePlayerFromRoom = (roomId, playerId) => {
                     is_owner: client.id === room.owner
                 })
         }
+        logger.info({ newOwner: room.owner, room: roomId }, 'OWNERSHIP changed')
     }
 
     if (room.players.size === 1 && room.timeouts.lobby) {
@@ -149,7 +156,7 @@ export const kickPlayerFromRoom = (roomId, playerId, ownerId) => {
     if (playerId === ownerId) throw new AppError('Cannot kick self', 'invalid_kick')
     if (ownerId !== room.owner) throw new AppError('Wrong room owner ID', 'no_permission')
 
-    for (const client of getSocketServer().clients)
+    for (const client of getSocketServer().clients) {
         if (client.id === playerId) {
             send(client, {
                 type: 'kicked',
@@ -158,6 +165,8 @@ export const kickPlayerFromRoom = (roomId, playerId, ownerId) => {
             removePlayerFromRoom(roomId, client.id)
             client.close(4001, 'kicked')
         }
+        logger.info({ kicked: playerId, kicker: ownerId }, 'KICK player')
+    }
 }
 
 export const verifyOwnerToken = (roomId, playerId, token) => {
@@ -191,7 +200,7 @@ export const startGame = (roomId, ownerId) => {
             try {
                 startRound(room, true)
                 room.timeouts.start = null
-                
+
                 track('game_started', null, { player_count: room.players.size })
             }
             catch (err) { console.error('Start round error: ' + err) }

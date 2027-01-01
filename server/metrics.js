@@ -1,6 +1,7 @@
 
 import pg from 'pg'
 import 'dotenv/config'
+import { logger } from './utils/logger.js'
 
 ///////////////////////////////////////////////////////
 // used to log game metrics for personal cv purposes //
@@ -27,7 +28,7 @@ async function record(name, value, data) {
             [PROJECT, name, value, data ? JSON.stringify(data) : null]
         )
     } catch (error) {
-        console.warn('Metrics write failed:', error)
+        logger.warn(error, 'METRICS WRITE failed')
     }
 }
 
