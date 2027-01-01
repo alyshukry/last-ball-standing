@@ -21,11 +21,8 @@ app.use(express.json())
 app.use(pinoHttp({
     logger,
     serializers: {
-        req: (req) => ({
-            method: req.method,
-            url: req.path,
-            socketAddress: req.socket?.remoteAddress ?? req.ip ?? 'unknown'
-        }), res: (res) => ({ statusCode: res.statusCode })
+        req: (req) => ({ method: req.method, url: req.url.split('?')[0], socketAddress: req.remoteAddress }),
+        res: (res) => ({ statusCode: res.statusCode })
     },
     customSuccessMessage: (req, res, time) => `${req.method} ${req.path} ${res.statusCode} ${time}ms ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`,
     customErrorMessage: (req, res, err) => `${req.method} ${req.path} ${res.statusCode} ${err.message} ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`
