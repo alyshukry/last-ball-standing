@@ -144,8 +144,8 @@ export const removePlayerFromRoom = (roomId, playerId) => {
     if (room.players.size === 0)
         room.timeouts.inactivity = setTimeout(() => {
             try {
-                deleteRoom(roomId)
                 logger.info({ roomId }, 'ROOM inactivity timeout')
+                deleteRoom(roomId)
             } catch (err) { logger.error({ err, roomId }, 'ROOM deletion failed') }
         }, 5 * 60 * 1000)
 
