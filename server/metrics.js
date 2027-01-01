@@ -28,7 +28,7 @@ async function record(name, value, data) {
             [PROJECT, name, value, data ? JSON.stringify(data) : null]
         )
     } catch (error) {
-        logger.warn(error, 'METRICS WRITE failed')
+        logger.warn(error, 'METRICS write failed')
     }
 }
 
