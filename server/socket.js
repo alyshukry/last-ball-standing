@@ -53,9 +53,14 @@ export const initSocket = (server) => {
             }
         })
 
-        ws.on('close', () => {
+        ws.on('close', (code, reason) => {
             try {
-                logger.info({ playerId: ws.id, roomId: ws.room }, 'CLOSE connection')
+                logger.info({
+                    playerId: ws.id,
+                    roomId: ws.room,
+                    code,
+                    reason: reason.toString()
+                }, 'CLOSE connection')
                 if (!ws.room) return
                 removePlayerFromRoom(ws.room, ws.id)
             } catch (err) {
