@@ -50,7 +50,9 @@ export const endRound = (room) => {
             startRound(room)
             room.timeouts.start = null
         }
-        catch (err) { console.error('Start round error: ' + err) }
+        catch (err) {
+            logger.error({ err, room: room.id }, 'ROUND start failed')
+        }
     }, 5000)
 
     logger.info({ room: room.id, playerCount: room.players.size, winner: winner ? winner.id : null }, 'END round')
