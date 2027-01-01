@@ -52,7 +52,7 @@ export const createRoom = ({ name, password, arenas }) => {
 
     const serializedRoom = serialize(room)
 
-    logger.info({ room: serializedRoom }, 'CREATE room')
+    logger.info({ roomId: serializedRoom }, 'CREATE room')
     track('room_created')
 
     return { room: serializedRoom, token }
@@ -131,7 +131,7 @@ export const removePlayerFromRoom = (roomId, playerId) => {
                     is_owner: client.id === room.owner
                 })
         }
-        logger.info({ newOwner: room.owner, room: roomId }, 'OWNERSHIP changed')
+        logger.info({ newOwner: room.owner, roomId: roomId }, 'OWNERSHIP changed')
     }
 
     if (room.players.size === 1 && room.timeouts.lobby) {

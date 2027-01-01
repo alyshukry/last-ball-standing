@@ -13,7 +13,7 @@ export const killOutOfBounds = (room, id) => {
     if (player.ball.position.y > WORLD_HEIGHT + BALL_RADIUS * 2) {
         killPlayer(room, id)
         checkRound(room)
-        logger.debug({ room: room.id, playerId: id }, 'DEAD player')
+        logger.debug({ roomId: room.id, playerId: id }, 'DEAD player')
     }
 }
 
@@ -51,11 +51,11 @@ export const endRound = (room) => {
             room.timeouts.start = null
         }
         catch (err) {
-            logger.error({ err, room: room.id }, 'ROUND start failed')
+            logger.error({ err, roomId: room.id }, 'ROUND start failed')
         }
     }, 5000)
 
-    logger.info({ room: room.id, playerCount: room.players.size, winner: winner ? winner.id : null }, 'END round')
+    logger.info({ roomId: room.id, playerCount: room.players.size, winner: winner ? winner.id : null }, 'END round')
 }
 
 export const startRound = (room, ignorePlayerCount = false) => {
@@ -72,7 +72,7 @@ export const startRound = (room, ignorePlayerCount = false) => {
             type: 'round_start'
         })
 
-        logger.info({ room: room.id, playerCount: room.players.size }, 'START round')
+        logger.info({ roomId: room.id, playerCount: room.players.size }, 'START round')
     }
     else returnToLobby(room)
 }

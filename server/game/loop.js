@@ -28,7 +28,7 @@ export const startLoop = (room) => {
             }
         }
         catch (err) {
-            logger.error({ err, room: room.id }, 'GAME loop error')
+            logger.error({ err, roomId: room.id }, 'GAME loop error')
         }
     }, 1000 / 60)
 
@@ -44,7 +44,7 @@ export const startLoop = (room) => {
             }
         }
         catch (err) {
-            logger.error({ err, room: room.id }, 'BROADCAST loop error')
+            logger.error({ err, roomId: room.id }, 'BROADCAST loop error')
         }
     }, 1000 / 60)
 }
