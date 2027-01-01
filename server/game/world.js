@@ -50,7 +50,7 @@ export const buildArena = (room, index) => {
                 World.add(room.physics.engine.world, Bodies.polygon(body.x, body.y, body.sides, body.radius, body.options))
                 break
             default:
-                logger.error({ shape: body.shape }, 'UNKOWN body shape')
+                logger.error({ shape: body.shape }, 'UNKNOWN body shape')
         }
     }
 }
