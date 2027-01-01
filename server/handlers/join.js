@@ -13,7 +13,7 @@ export const handleJoin = (ws, data) => {
         const isOwner = verifyOwnerToken(ws.room, ws.id, data.token)
         if (!isOwner) {
             send(ws, { type: 'ownership_error', error: 'Incorrect room token' })
-            logger.warn({ token: data.token, playerId: ws.id, room: ws.room }, 'INVALID room token')
+            logger.warn({ playerId: ws.id, room: ws.room }, 'INVALID room token')
         }
     }
 
