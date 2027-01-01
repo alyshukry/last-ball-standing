@@ -26,7 +26,9 @@ export const startLoop = (room) => {
                 }
             }
         }
-        catch (err) { console.error('Game loop error: ' + err) }
+        catch (err) {
+            logger.error({ err, room: room.id }, 'GAME loop error')
+        }
     }, 1000 / 60)
 
     room.intervals.broadcast = setInterval(() => {
@@ -40,6 +42,8 @@ export const startLoop = (room) => {
                     send(client, payload)
             }
         }
-        catch (err) { console.error('Broadcast loop error: ' + err) }
+        catch (err) {
+            logger.error({ err, room: room.id }, 'BROADCAST loop error')
+        }
     }, 1000 / 60)
 }

@@ -142,7 +142,12 @@ export const removePlayerFromRoom = (roomId, playerId) => {
     }
 
     if (room.players.size === 0)
-        room.timeouts.inactivity = setTimeout(() => { try { deleteRoom(roomId) } catch (err) { console.error('Delete room error: ' + err) } }, 5 * 60 * 1000)
+        room.timeouts.inactivity = setTimeout(() => {
+            try {
+                deleteRoom(roomId)
+                logger.info({ roomId }, 'ROOM inactivity timeout')
+            } catch (err) { logger.error({ err, roomId }, 'ROOM deletion failed') }
+        }, 5 * 60 * 1000)
 
     checkRound(room)
 }
@@ -199,11 +204,14 @@ export const startGame = (roomId, ownerId) => {
         room.timeouts.start = setTimeout(() => {
             try {
                 startRound(room, true)
+                logger.info({ roomId, playerCount: room.players.size }, 'GAME started')
                 room.timeouts.start = null
 
                 track('game_started', null, { player_count: room.players.size })
             }
-            catch (err) { console.error('Start round error: ' + err) }
+            catch (err) {
+                logger.error({ err, roomId }, 'GAME start failed')
+            }
         }, countdown)
     }
 }
@@ -215,4 +223,5 @@ export const returnRoomToLobby = (roomId, ownerId) => {
     if (ownerId !== room.owner) throw new AppError('User is not room owner', 'not_owner')
 
     returnToLobby(room)
+    logger.info({ roomId }, 'GAME returned to lobby')
 }
