@@ -165,8 +165,8 @@ export const kickPlayerFromRoom = (roomId, playerId, ownerId) => {
             removePlayerFromRoom(roomId, client.id)
             client.close(4001, 'kicked')
         }
-        logger.info({ kicked: playerId, kicker: ownerId }, 'KICK player')
     }
+    logger.info({ kicked: playerId, kicker: ownerId }, 'KICK player')
 }
 
 export const verifyOwnerToken = (roomId, playerId, token) => {
