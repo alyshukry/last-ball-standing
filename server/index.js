@@ -17,7 +17,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 app.use(express.static(path.join(__dirname, '../client')))
 
 app.use(cors())
-app.use(express.json())
 app.use(pinoHttp({
     logger,
     serializers: {
@@ -27,6 +26,7 @@ app.use(pinoHttp({
     customSuccessMessage: (req, res, time) => `${req.method} ${req.originalUrl.split('?')[0]} ${res.statusCode} ${time}ms ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`,
     customErrorMessage: (req, res, err) => `${req.method} ${req.originalUrl.split('?')[0]} ${res.statusCode} ${err.message} ${req.socket?.remoteAddress ?? req.ip ?? 'unknown'}:${req.socket?.remotePort ?? 'unknown'}`
 }))
+app.use(express.json())
 
 app.use('/rooms', roomsRouter)
 
