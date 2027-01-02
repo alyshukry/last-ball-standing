@@ -33,6 +33,8 @@ export const initWinScreen = () => {
     const winnerAvatar = document.querySelector('#winner-avatar')
     const playerWins = document.querySelector('#player-wins')
 
+    winScreen.classList.add('hidden')
+
     returnButton.addEventListener('click', () => {
         ws.send(JSON.stringify({ type: 'return_room_to_lobby' }))
     })
