@@ -10,13 +10,15 @@ const { Pool } = pg
 
 const PROJECT = 'last-ball-standing'
 
-const pool = process.env.METRICS_DATABASE_URL
-    ? new Pool({
-          connectionString: process.env.METRICS_DATABASE_URL,
-          max: 3,
-          connectionTimeoutMillis: 5000,
-      })
-    : null
+const createPool = (connectionString) =>
+    new Pool({
+        connectionString,
+        max: 3,
+        connectionTimeoutMillis: 5000,
+    })
+
+const url = process.env.METRICS_DATABASE_URL
+const pool = url ? createPool(url) : null
 
 const tasks = new Set()
 
