@@ -1,20 +1,18 @@
-import { update } from './world.js'
-import { send } from '../utils/socket.js'
-import { killOutOfBounds } from './round.js'
 import { getSocketServer } from '../socket.js'
 import { logger } from '../utils/logger.js'
+import { send } from '../utils/socket.js'
+import { killOutOfBounds } from './round.js'
+import { update } from './world.js'
 
 export const startLoop = (room) => {
-    let tick = 0
     const payload = {
         type: 'state',
-        players: {}
+        players: {},
     }
 
     room.intervals.game = setInterval(() => {
         try {
             update(room)
-            tick++
 
             for (const [id, player] of room.players) {
                 if (!player.dead) {
@@ -22,12 +20,11 @@ export const startLoop = (room) => {
 
                     payload.players[id] = {
                         x: Math.round(player.ball.position.x),
-                        y: Math.round(player.ball.position.y)
+                        y: Math.round(player.ball.position.y),
                     }
                 }
             }
-        }
-        catch (err) {
+        } catch (err) {
             logger.error({ err, roomId: room.id }, 'GAME loop error')
         }
     }, 1000 / 60)
@@ -39,11 +36,14 @@ export const startLoop = (room) => {
                 if (!room.players.has(id) || room.players.get(id).dead) delete payload.players[id]
 
             for (const client of getSocketServer().clients) {
-                if (client.readyState === 1 && client.room === room.id && room.round.status !== 'LOBBY')
+                if (
+                    client.readyState === 1 &&
+                    client.room === room.id &&
+                    room.round.status !== 'LOBBY'
+                )
                     send(client, payload)
             }
-        }
-        catch (err) {
+        } catch (err) {
             logger.error({ err, roomId: room.id }, 'BROADCAST loop error')
         }
     }, 1000 / 60)

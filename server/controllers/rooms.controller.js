@@ -1,4 +1,4 @@
-import { createRoom, getRooms, getRoom, deleteRoom } from "../services/rooms.service.js"
+import { createRoom, deleteRoom, getRoom, getRooms } from '../services/rooms.service.js'
 
 export const handleCreateRoom = (req, res) => {
     const { name, password, arenas } = req.body
@@ -6,7 +6,7 @@ export const handleCreateRoom = (req, res) => {
     res.status(201).json(createRoom({ name, password, arenas }))
 }
 
-export const handleGetRooms = (req, res) => {
+export const handleGetRooms = (_req, res) => {
     res.status(200).json(getRooms())
 }
 

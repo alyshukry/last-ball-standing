@@ -1,8 +1,8 @@
+import { on } from '../../events.js'
+import { connectToRoom } from '../../socket.js'
 import { initControls } from './controls.js'
 import { initLobby } from './lobby.js'
 import { initWinScreen } from './winScreen.js'
-import { connectToRoom } from '../../socket.js'
-import { on } from '../../events.js'
 
 initLobby()
 initWinScreen()

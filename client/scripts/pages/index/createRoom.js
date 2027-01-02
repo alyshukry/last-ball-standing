@@ -59,5 +59,8 @@ const renderCreateRoomForm = () => {
 
 export const initCreateRoom = () => {
     const actionButtons = document.querySelector('#action-buttons')
-    actionButtons.replaceChild(renderCreateRoomButton(), actionButtons.querySelector('#create-room'))
+    actionButtons.replaceChild(
+        renderCreateRoomButton(),
+        actionButtons.querySelector('#create-room')
+    )
 }

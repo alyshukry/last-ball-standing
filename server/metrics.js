@@ -1,4 +1,3 @@
-
 import pg from 'pg'
 import 'dotenv/config'
 import { logger } from './utils/logger.js'
@@ -13,10 +12,10 @@ const PROJECT = 'last-ball-standing'
 
 const pool = process.env.METRICS_DATABASE_URL
     ? new Pool({
-        connectionString: process.env.METRICS_DATABASE_URL,
-        max: 3,
-        connectionTimeoutMillis: 5000
-    })
+          connectionString: process.env.METRICS_DATABASE_URL,
+          max: 3,
+          connectionTimeoutMillis: 5000,
+      })
     : null
 
 const tasks = new Set()

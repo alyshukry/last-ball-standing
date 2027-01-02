@@ -27,10 +27,10 @@ export const initControls = () => {
     initDpad()
     initJump()
     if (isMobileOS()) document.querySelector('#touch-controls').classList.remove('hidden')
-        
+
     for (const el of document.querySelectorAll('#touch-controls, canvas')) {
         for (const type of ['touchstart', 'touchend']) {
-            el.addEventListener(type, e => e.preventDefault(), { passive: false });
+            el.addEventListener(type, (e) => e.preventDefault(), { passive: false })
         }
     }
 }
@@ -43,8 +43,9 @@ const initDpad = () => {
     const set = (x, y) => {
         touch.x = x
         touch.y = y
-        buttons.forEach(b =>
-            b.classList.toggle('active', +b.dataset.x === x && +b.dataset.y === y))
+        buttons.forEach((b) => {
+            b.classList.toggle('active', +b.dataset.x === x && +b.dataset.y === y)
+        })
     }
 
     const update = (e) => {

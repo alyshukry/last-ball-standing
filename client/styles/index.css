@@ -4,11 +4,10 @@
     align-items: center;
     justify-content: center;
 
-    gap: .75rem;
+    gap: 0.75rem;
 
     width: 40%;
     image-rendering: pixelated;
-    image-rendering: crisp-edges;
 
     margin-bottom: 2rem;
 }
@@ -17,13 +16,13 @@
     width: 100%;
 }
 
-#banner #banner-balls-container {
+#banner-balls-container {
     display: flex;
     justify-content: space-between;
     width: 90%;
 }
 
-#banner #single-banner-ball-container {
+#single-banner-ball-container {
     display: none;
 }
 
@@ -34,28 +33,39 @@
     }
 
     #banner img {
-        content: url("../assets/banner_small.gif");
+        content: url('../assets/banner_small.gif');
         max-height: 5rem;
         width: auto;
         height: 5rem;
     }
 
-    #banner #banner-balls-container {
+    #banner-balls-container {
         display: none;
         width: 0;
         height: 0;
     }
 
-    #banner #single-banner-ball-container {
+    #single-banner-ball-container {
         display: block;
     }
 }
 
-#banner-balls-container .ball, #single-banner-ball-container {
-    transition: transform .05s ease;
+#single-banner-ball-container,
+#single-banner-ball-container:hover {
+    transition: transform 0.05s ease;
 }
 
-#banner-balls-container .ball:hover, #single-banner-ball-container:hover {
+#single-banner-ball-container:hover {
+    transform: scale(1.125);
+    cursor: pointer;
+}
+
+#banner-balls-container .ball,
+#banner-balls-container .ball:hover {
+    transition: transform 0.05s ease;
+}
+
+#banner-balls-container .ball:hover {
     transform: scale(1.125);
     cursor: pointer;
 }
@@ -70,7 +80,7 @@
     padding: 1rem;
     gap: 1rem;
 
-    background-color: rgb(0, 0, 255, .5);
+    background-color: rgb(0, 0, 255, 0.5);
 }
 
 #setup-panel input {
@@ -98,7 +108,6 @@ button#randomize-avatar {
     right: 0;
 
     image-rendering: pixelated;
-    image-rendering: crisp-edges;
 }
 
 .arrows {
@@ -107,6 +116,9 @@ button#randomize-avatar {
     flex-direction: column;
 
     height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
 button.arrow,
@@ -120,7 +132,7 @@ button#randomize-avatar {
 }
 
 button#randomize-avatar {
-    opacity: .85;
+    opacity: 0.85;
 }
 
 button.arrow:hover {
@@ -136,7 +148,7 @@ button#randomize-avatar:hover {
 #action-buttons {
     display: flex;
     flex-direction: column;
-    gap: .75rem;
+    gap: 0.75rem;
 
     width: 100%;
 }
@@ -148,29 +160,35 @@ button#randomize-avatar:hover {
 .create-room-form {
     display: flex;
     flex-direction: column;
-    gap: .75rem;
+    gap: 0.75rem;
 
     font-size: 2rem;
 
     width: 100%;
-    padding: .75rem;
+    padding: 0.75rem;
 
-    background-color: rgba(255, 255, 255, .2);
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .create-room-form label {
     color: white;
     letter-spacing: 1px;
     text-shadow:
-        3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000,
-        3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000;
+        3px 0 0 #000,
+        -3px 0 0 #000,
+        0 3px 0 #000,
+        0 -3px 0 #000,
+        3px 3px 0 #000,
+        -3px -3px 0 #000,
+        3px -3px 0 #000,
+        -3px 3px 0 #000;
 }
 
 .create-room-form .create-room-actions {
     display: flex;
     justify-content: space-between;
 
-    gap: .75rem;
+    gap: 0.75rem;
 }
 
 .create-room-form button.cancel {

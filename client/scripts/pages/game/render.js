@@ -8,7 +8,9 @@ let t = 0
 let atlasFrame = 0
 
 // toggle animation frame every 500ms
-setInterval(() => { atlasFrame = atlasFrame === 0 ? 1 : 0 }, 250)
+setInterval(() => {
+    atlasFrame = atlasFrame === 0 ? 1 : 0
+}, 250)
 
 const loadImage = (src) => {
     const img = new Image()
@@ -75,10 +77,11 @@ function renderBody(body) {
             drawTile(T, T, x + T, y + T, w - T * 2, h - T * 2)
             break
         }
-        case 'circle':
+        case 'circle': {
             const img = circleSprites[body.radius]
             if (img) ctx.drawImage(img, -body.radius, -body.radius)
             break
+        }
     }
 
     ctx.restore()
@@ -92,7 +95,10 @@ function render() {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
 
     ctx.save()
-    ctx.scale(canvas.width / state.worldDimensions.width, canvas.height / state.worldDimensions.height)
+    ctx.scale(
+        canvas.width / state.worldDimensions.width,
+        canvas.height / state.worldDimensions.height
+    )
 
     for (const body of state.arena || []) renderBody(body)
 

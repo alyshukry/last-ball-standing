@@ -1,58 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Last Ball Standing!</title>
+        <link rel="stylesheet" href="./styles/main.css">
+        <link rel="stylesheet" href="./styles/index.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap"
+            rel="stylesheet"
+        >
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last Ball Standing!</title>
-    <link rel="stylesheet" href="./styles/main.css">
-    <link rel="stylesheet" href="./styles/index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap" rel="stylesheet">
-</head>
-
-<body>
-    <main>
-        <div id="banner">
-            <img src="./assets/banner.gif" alt="Last Ball Standing banner">
-            <div id="banner-balls-container"></div>
-            <div id="single-banner-ball-container"></div>
-        </div>
-        <div id="setup-panel">
-            <input type="text" id="username" placeholder="Enter your name" aria-label="Username">
-            <div id="avatar-customization">
-                <div class="arrows" role="group" aria-label="Previous avatar part">
-                    <button type="button" class="arrow" data-part="eyes" data-dir="-1"
-                        aria-label="Previous eyes">‹</button>
-                    <button type="button" class="arrow" data-part="mouth" data-dir="-1"
-                        aria-label="Previous mouth">‹</button>
-                    <button type="button" class="arrow" data-part="color" data-dir="-1"
-                        aria-label="Previous color">‹</button>
-                </div>
-                <div id="ball-preview"></div>
-                <div class="arrows" role="group" aria-label="Next avatar part">
-                    <button type="button" class="arrow" data-part="eyes" data-dir="1" aria-label="Next eyes">›</button>
-                    <button type="button" class="arrow" data-part="mouth" data-dir="1"
-                        aria-label="Next mouth">›</button>
-                    <button type="button" class="arrow" data-part="color" data-dir="1"
-                        aria-label="Next color">›</button>
-                </div>
-                <button type="button" id="randomize-avatar" aria-label="Randomize avatar">
-                    <img src="./assets/die.gif" alt="" id="randomize-icon">
-                </button>
+    <body>
+        <main>
+            <div id="banner">
+                <img src="./assets/banner.gif" alt="Last Ball Standing banner">
+                <div id="banner-balls-container"></div>
+                <div id="single-banner-ball-container"></div>
             </div>
-            <div id="action-buttons">
-                <a href="./rooms.html" class="button" id="play">Play!</a>
-                <button type="button" id="create-room">Create room</button>
+            <div id="setup-panel">
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your name"
+                    aria-label="Username"
+                >
+                <div id="avatar-customization">
+                    <fieldset class="arrows" aria-label="Previous avatar part">
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="eyes"
+                            data-dir="-1"
+                            aria-label="Previous eyes"
+                        >
+                            ‹
+                        </button>
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="mouth"
+                            data-dir="-1"
+                            aria-label="Previous mouth"
+                        >
+                            ‹
+                        </button>
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="color"
+                            data-dir="-1"
+                            aria-label="Previous color"
+                        >
+                            ‹
+                        </button>
+                    </fieldset>
+                    <div id="ball-preview"></div>
+                    <fieldset class="arrows" aria-label="Next avatar part">
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="eyes"
+                            data-dir="1"
+                            aria-label="Next eyes"
+                        >
+                            ›
+                        </button>
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="mouth"
+                            data-dir="1"
+                            aria-label="Next mouth"
+                        >
+                            ›
+                        </button>
+                        <button
+                            type="button"
+                            class="arrow"
+                            data-part="color"
+                            data-dir="1"
+                            aria-label="Next color"
+                        >
+                            ›
+                        </button>
+                    </fieldset>
+                    <button type="button" id="randomize-avatar" aria-label="Randomize avatar">
+                        <img src="./assets/die.gif" alt="" id="randomize-icon">
+                    </button>
+                </div>
+                <div id="action-buttons">
+                    <a href="./rooms.html" class="button" id="play">Play!</a>
+                    <button type="button" id="create-room">Create room</button>
+                </div>
             </div>
-        </div>
-        <footer>
-            This game is open-source. Feel free to contribute.
-            <a href="https://github.com/alyshukry/last-ball-standing">View the source on GitHub</a>
-        </footer>
-    </main>
-    <script src="./scripts/pages/index/main.js" type="module"></script>
-</body>
-
+            <footer>
+                This game is open-source. Feel free to contribute.
+                <a href="https://github.com/alyshukry/last-ball-standing"
+                    >View the source on GitHub</a
+                >
+            </footer>
+        </main>
+        <script src="./scripts/pages/index/main.js" type="module"></script>
+    </body>
 </html>

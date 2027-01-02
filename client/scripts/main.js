@@ -1,61 +1,178 @@
-export const API_URL = window.location.hostname === 'localhost'
-    ? `localhost:${window.location.port || 8000}`
-    : `${window.location.hostname}${window.location.port ? `:${window.location.port}` : ''}`
-
+export const API_URL =
+    window.location.hostname === 'localhost'
+        ? `localhost:${window.location.port || 8000}`
+        : `${window.location.hostname}${window.location.port ? `:${window.location.port}` : ''}`
 
 export const ARENAS = [
     {
-        "bodies": [
-            { "shape": "rect", "x": 500, "y": 468, "width": 980, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "rect", "x": 500, "y": 300, "width": 480, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 260, "y": 300, "radius": 12, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 740, "y": 300, "radius": 12, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 500, "y": 175, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } }
+        bodies: [
+            {
+                shape: 'rect',
+                x: 500,
+                y: 468,
+                width: 980,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'rect',
+                x: 500,
+                y: 300,
+                width: 480,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 260,
+                y: 300,
+                radius: 12,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 740,
+                y: 300,
+                radius: 12,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 500,
+                y: 175,
+                radius: 32,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
         ],
-        "spawns": [
-            { "x": 58, "y": 444 },
-            { "x": 942, "y": 444 },
-            { "x": 692, "y": 264 },
-            { "x": 130, "y": 444 },
-            { "x": 872, "y": 444 },
-            { "x": 308, "y": 264 }
-        ]
+        spawns: [
+            { x: 58, y: 444 },
+            { x: 942, y: 444 },
+            { x: 692, y: 264 },
+            { x: 130, y: 444 },
+            { x: 872, y: 444 },
+            { x: 308, y: 264 },
+        ],
     },
     {
-        "bodies": [
-            { "shape": "rect", "x": 150, "y": 468, "width": 200, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "rect", "x": 350, "y": 378, "width": 200, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "rect", "x": 650, "y": 288, "width": 200, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "rect", "x": 850, "y": 198, "width": 200, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 850, "y": 450, "radius": 40, "options": { "isStatic": 1, "restitution": 0.9 } },
-            { "shape": "circle", "x": 150, "y": 150, "radius": 40, "options": { "isStatic": 1, "restitution": 0.9 } }
+        bodies: [
+            {
+                shape: 'rect',
+                x: 150,
+                y: 468,
+                width: 200,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'rect',
+                x: 350,
+                y: 378,
+                width: 200,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'rect',
+                x: 650,
+                y: 288,
+                width: 200,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'rect',
+                x: 850,
+                y: 198,
+                width: 200,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 850,
+                y: 450,
+                radius: 40,
+                options: { isStatic: 1, restitution: 0.9 },
+            },
+            {
+                shape: 'circle',
+                x: 150,
+                y: 150,
+                radius: 40,
+                options: { isStatic: 1, restitution: 0.9 },
+            },
         ],
-        "spawns": [
-            { "x": 80, "y": 430 },
-            { "x": 220, "y": 430 },
-            { "x": 350, "y": 340 },
-            { "x": 650, "y": 250 },
-            { "x": 800, "y": 160 },
-            { "x": 900, "y": 160 }
-        ]
+        spawns: [
+            { x: 80, y: 430 },
+            { x: 220, y: 430 },
+            { x: 350, y: 340 },
+            { x: 650, y: 250 },
+            { x: 800, y: 160 },
+            { x: 900, y: 160 },
+        ],
     },
     {
-        "bodies": [
-            { "shape": "rect", "x": 500, "y": 436, "width": 980, "height": 24, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "rect", "x": 610, "y": 220, "width": 240, "height": 24, "options": { "isStatic": 1, "restitution": 0.3, "angle": -0.35 } },
-            { "shape": "rect", "x": 390, "y": 220, "width": 240, "height": 24, "options": { "isStatic": 1, "restitution": 0.3, "angle": 0.35 } },
-            { "shape": "circle", "x": 500, "y": 220 - 6 + 120 * Math.tan(0.35), "radius": 12, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 500, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 200, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } },
-            { "shape": "circle", "x": 800, "y": 436, "radius": 32, "options": { "isStatic": 1, "restitution": 0.3 } }
+        bodies: [
+            {
+                shape: 'rect',
+                x: 500,
+                y: 436,
+                width: 980,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'rect',
+                x: 610,
+                y: 220,
+                width: 240,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3, angle: -0.35 },
+            },
+            {
+                shape: 'rect',
+                x: 390,
+                y: 220,
+                width: 240,
+                height: 24,
+                options: { isStatic: 1, restitution: 0.3, angle: 0.35 },
+            },
+            {
+                shape: 'circle',
+                x: 500,
+                y: 220 - 6 + 120 * Math.tan(0.35),
+                radius: 12,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 500,
+                y: 436,
+                radius: 32,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 200,
+                y: 436,
+                radius: 32,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
+            {
+                shape: 'circle',
+                x: 800,
+                y: 436,
+                radius: 32,
+                options: { isStatic: 1, restitution: 0.3 },
+            },
         ],
-        "spawns": [
-            { "x": 58, "y": 412 },
-            { "x": 942, "y": 412 },
-            { "x": 130, "y": 412 },
-            { "x": 872, "y": 412 },
-        ]
-    }
+        spawns: [
+            { x: 58, y: 412 },
+            { x: 942, y: 412 },
+            { x: 130, y: 412 },
+            { x: 872, y: 412 },
+        ],
+    },
 ]
 
 export const SPRITE_SIZE = 64
@@ -89,24 +206,21 @@ export const renderHtmlBall = (container, color, eyes, mouth, size = `${SPRITE_S
         element.style.imageRendering = 'pixelated'
     })
 
-    colorElement.style.backgroundImage = 'url(\'/assets/avatar/colors.gif\')'
-    eyesElement.style.backgroundImage = 'url(\'/assets/avatar/eyes.gif\')'
-    mouthElement.style.backgroundImage = 'url(\'/assets/avatar/mouths.gif\')'
+    colorElement.style.backgroundImage = "url('/assets/avatar/colors.gif')"
+    eyesElement.style.backgroundImage = "url('/assets/avatar/eyes.gif')"
+    mouthElement.style.backgroundImage = "url('/assets/avatar/mouths.gif')"
 
     const colorCol = color % 4
     const colorRow = Math.floor(color / 4)
-    colorElement.style.backgroundPosition =
-        `calc(-${colorCol} * ${size}) calc(-${colorRow} * ${size})`
+    colorElement.style.backgroundPosition = `calc(-${colorCol} * ${size}) calc(-${colorRow} * ${size})`
 
     const eyesCol = eyes % 4
     const eyesRow = Math.floor(eyes / 4)
-    eyesElement.style.backgroundPosition =
-        `calc(-${eyesCol} * ${size}) calc(-${eyesRow} * ${size})`
+    eyesElement.style.backgroundPosition = `calc(-${eyesCol} * ${size}) calc(-${eyesRow} * ${size})`
 
     const mouthCol = mouth % 4
     const mouthRow = Math.floor(mouth / 4)
-    mouthElement.style.backgroundPosition =
-        `calc(-${mouthCol} * ${size}) calc(-${mouthRow} * ${size})`
+    mouthElement.style.backgroundPosition = `calc(-${mouthCol} * ${size}) calc(-${mouthRow} * ${size})`
 }
 
 const setRandomFavicon = () => {
@@ -135,7 +249,17 @@ const setRandomFavicon = () => {
         const draw = (img, index) => {
             const col = index % 4
             const row = Math.floor(index / 4)
-            ctx.drawImage(img, col * SPRITE_SIZE, row * SPRITE_SIZE, SPRITE_SIZE, SPRITE_SIZE, 0, 0, SPRITE_SIZE, SPRITE_SIZE)
+            ctx.drawImage(
+                img,
+                col * SPRITE_SIZE,
+                row * SPRITE_SIZE,
+                SPRITE_SIZE,
+                SPRITE_SIZE,
+                0,
+                0,
+                SPRITE_SIZE,
+                SPRITE_SIZE
+            )
         }
 
         draw(colorsImg, colorIndex)

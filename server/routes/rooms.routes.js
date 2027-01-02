@@ -1,5 +1,10 @@
 import { Router } from 'express'
-import { handleCreateRoom, handleGetRooms, handleGetRoom, handleDeleteRoom } from '../controllers/rooms.controller.js'
+import {
+    handleCreateRoom,
+    handleDeleteRoom,
+    handleGetRoom,
+    handleGetRooms,
+} from '../controllers/rooms.controller.js'
 
 const router = Router()
 

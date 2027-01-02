@@ -1,18 +1,25 @@
-import { randomInt, randomUUID } from 'crypto'
-import { buildArena, removePlayer, addPlayer, setUpRoom } from '../game/world.js'
-import { checkRound, returnToLobby, startRound } from '../game/round.js'
+import { randomUUID } from 'node:crypto'
 import Matter from 'matter-js'
 import { startLoop } from '../game/loop.js'
-import { broadcastToRoom, send } from '../utils/socket.js'
+import { checkRound, returnToLobby, startRound } from '../game/round.js'
+import { addPlayer, removePlayer, setUpRoom } from '../game/world.js'
+import { track } from '../metrics.js'
 import { getSocketServer } from '../socket.js'
 import { AppError } from '../utils/errors.js'
-import { track } from '../metrics.js'
 import { logger } from '../utils/logger.js'
+import { broadcastToRoom, send } from '../utils/socket.js'
 
-const { Engine, Events } = Matter
+const { Engine } = Matter
 
 const rooms = new Map()
-const randomRoomName = ['Red ', 'Orange ', 'Yellow ', 'Green ', 'Blue ', 'Purple ', 'Pink '][Math.floor(Math.random() * 7)] + ['Cat', 'Dog', 'Dolphin', 'Frog', 'Parrot', 'Hawk', 'Snake', 'Flamingo', 'Elephant', 'Giraffe'][Math.floor(Math.random() * 10)] + '\'s Room'
+const randomRoomName =
+    ['Red ', 'Orange ', 'Yellow ', 'Green ', 'Blue ', 'Purple ', 'Pink '][
+        Math.floor(Math.random() * 7)
+    ] +
+    ['Cat', 'Dog', 'Dolphin', 'Frog', 'Parrot', 'Hawk', 'Snake', 'Flamingo', 'Elephant', 'Giraffe'][
+        Math.floor(Math.random() * 10)
+    ] +
+    "'s Room"
 
 export const createRoom = ({ name, password, arenas }) => {
     const token = randomUUID() // creator sends to server to verify room ownership on ws connection
@@ -28,11 +35,11 @@ export const createRoom = ({ name, password, arenas }) => {
         timeouts: {
             inactivity: null,
             lobby: null,
-            start: null
+            start: null,
         },
         intervals: {
             game: null,
-            broadcast: null
+            broadcast: null,
         },
         round: {
             status: 'LOBBY',
@@ -42,8 +49,8 @@ export const createRoom = ({ name, password, arenas }) => {
         },
         physics: {
             engine: Engine.create(),
-            grounded: new Set()
-        }
+            grounded: new Set(),
+        },
     }
     rooms.set(room.id, room)
 
@@ -78,7 +85,7 @@ const serialize = (room) => ({
     hasPassword: !!room.password,
     owner: room.owner,
     playerCount: room.players.size,
-    arenas: room.arenas
+    arenas: room.arenas,
 })
 
 export const getFullRoom = (id) => rooms.get(id)
@@ -87,27 +94,19 @@ export const addPlayerToRoom = (roomId, playerId, password, color, eyes, mouth, 
     const room = rooms.get(roomId)
 
     if (!room) throw new AppError('Room not found', 'room_not_found', true)
-    if (room.password && room.password !== password) throw new AppError('Incorrect room password', 'incorrect_room_password', true)
+    if (room.password && room.password !== password)
+        throw new AppError('Incorrect room password', 'incorrect_room_password', true)
 
-    addPlayer(
-        room,
-        playerId,
-        Math.floor(Math.random() * 1000),
-        300,
-        color,
-        eyes,
-        mouth,
-        username
-    )
+    addPlayer(room, playerId, Math.floor(Math.random() * 1000), 300, color, eyes, mouth, username)
 
-    if (room.players.size >= 1)
-        clearTimeout(room.timeouts.inactivity)
+    if (room.players.size >= 1) clearTimeout(room.timeouts.inactivity)
 
     return 'ok'
 }
 
 export const removePlayerFromRoom = (roomId, playerId) => {
-    if (!roomId || !playerId) throw new AppError('Room ID and or user ID not provided', 'missing_id')
+    if (!roomId || !playerId)
+        throw new AppError('Room ID and or user ID not provided', 'missing_id')
 
     const room = rooms.get(roomId)
     if (!room.players.get(playerId)) return
@@ -119,7 +118,7 @@ export const removePlayerFromRoom = (roomId, playerId) => {
 
     broadcastToRoom(roomId, {
         type: 'player_left',
-        id: playerId
+        id: playerId,
     })
 
     if (playerId === room.owner) {
@@ -128,7 +127,7 @@ export const removePlayerFromRoom = (roomId, playerId) => {
             if (client.room === room.id)
                 send(client, {
                     type: 'ownership_update',
-                    is_owner: client.id === room.owner
+                    is_owner: client.id === room.owner,
                 })
         }
         logger.info({ newOwner: room.owner, roomId: roomId }, 'OWNERSHIP changed')
@@ -142,18 +141,24 @@ export const removePlayerFromRoom = (roomId, playerId) => {
     }
 
     if (room.players.size === 0)
-        room.timeouts.inactivity = setTimeout(() => {
-            try {
-                logger.info({ roomId }, 'ROOM inactivity timeout')
-                deleteRoom(roomId)
-            } catch (err) { logger.error({ err, roomId }, 'ROOM deletion failed') }
-        }, 5 * 60 * 1000)
+        room.timeouts.inactivity = setTimeout(
+            () => {
+                try {
+                    logger.info({ roomId }, 'ROOM inactivity timeout')
+                    deleteRoom(roomId)
+                } catch (err) {
+                    logger.error({ err, roomId }, 'ROOM deletion failed')
+                }
+            },
+            5 * 60 * 1000
+        )
 
     checkRound(room)
 }
 
 export const kickPlayerFromRoom = (roomId, playerId, ownerId) => {
-    if (!roomId || !playerId || !ownerId) throw new AppError('Room ID and or user ID and or owner ID not provided', 'missing_id')
+    if (!roomId || !playerId || !ownerId)
+        throw new AppError('Room ID and or user ID and or owner ID not provided', 'missing_id')
     const room = rooms.get(roomId)
 
     if (!room) throw new AppError('Room not found', 'room_not_found')
@@ -165,7 +170,7 @@ export const kickPlayerFromRoom = (roomId, playerId, ownerId) => {
         if (client.id === playerId) {
             send(client, {
                 type: 'kicked',
-                by: room.players.get(ownerId).username
+                by: room.players.get(ownerId).username,
             })
             removePlayerFromRoom(roomId, client.id)
             client.close(4001, 'kicked')
@@ -198,7 +203,7 @@ export const startGame = (roomId, ownerId) => {
     if (room.round.status === 'LOBBY') {
         broadcastToRoom(roomId, {
             type: 'start_game_countdown',
-            duration: countdown
+            duration: countdown,
         })
 
         room.timeouts.start = setTimeout(() => {
@@ -208,8 +213,7 @@ export const startGame = (roomId, ownerId) => {
                 room.timeouts.start = null
 
                 track('game_started', null, { player_count: room.players.size })
-            }
-            catch (err) {
+            } catch (err) {
                 logger.error({ err, roomId }, 'GAME start failed')
             }
         }, countdown)

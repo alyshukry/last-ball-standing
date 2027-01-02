@@ -1,10 +1,14 @@
-import { renderHtmlBall, AVATAR_COLORS, AVATAR_EYES, AVATAR_MOUTHS } from '../../main.js'
+import { AVATAR_COLORS, AVATAR_EYES, AVATAR_MOUTHS, renderHtmlBall } from '../../main.js'
 import { randomIndex } from '../../utils.js'
 
-const AVATAR_LIMITS = { color: AVATAR_COLORS, eyes: AVATAR_EYES, mouth: AVATAR_MOUTHS }
+const AVATAR_LIMITS = {
+    color: AVATAR_COLORS,
+    eyes: AVATAR_EYES,
+    mouth: AVATAR_MOUTHS,
+}
 
 const loadStored = (key) => {
-    const value = parseInt(localStorage.getItem(key))
+    const value = parseInt(localStorage.getItem(key), 10)
     return Number.isNaN(value) ? randomIndex(AVATAR_LIMITS[key]) : value
 }
 
@@ -17,7 +21,13 @@ export const initAvatar = () => {
 
     const updateAvatar = () => {
         for (const [key, value] of Object.entries(avatar)) localStorage.setItem(key, value)
-        renderHtmlBall(document.querySelector('#ball-preview'), avatar.color, avatar.eyes, avatar.mouth, '7rem')
+        renderHtmlBall(
+            document.querySelector('#ball-preview'),
+            avatar.color,
+            avatar.eyes,
+            avatar.mouth,
+            '7rem'
+        )
     }
 
     updateAvatar()

@@ -1,3 +1,3 @@
-import { initRoomsList } from "./roomsList.js"
+import { initRoomsList } from './roomsList.js'
 
 initRoomsList()

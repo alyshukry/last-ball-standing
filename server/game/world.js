@@ -1,9 +1,8 @@
-import { getSocketServer } from '../socket.js'
+import Matter from 'matter-js'
 import { AppError } from '../utils/errors.js'
 import { logger } from '../utils/logger.js'
-import { send, broadcastToRoom } from '../utils/socket.js'
+import { broadcastToRoom } from '../utils/socket.js'
 import { BALL_RADIUS } from './constants.js'
-import Matter from 'matter-js'
 
 const { Engine, World, Bodies, Body, Events } = Matter
 
@@ -33,21 +32,33 @@ export const setUpRoom = (room) => {
 export const buildArena = (room, index) => {
     broadcastToRoom(room.id, {
         type: 'arena',
-        bodies: room.arenas[room.round.number % room.arenas.length].bodies
+        bodies: room.arenas[room.round.number % room.arenas.length].bodies,
     })
 
-    World.remove(room.physics.engine.world, room.physics.engine.world.bodies.filter(b => b.isStatic)) // clear world
+    World.remove(
+        room.physics.engine.world,
+        room.physics.engine.world.bodies.filter((b) => b.isStatic)
+    ) // clear world
 
     for (const body of room.arenas[index].bodies) {
         switch (body.shape) {
             case 'rect':
-                World.add(room.physics.engine.world, Bodies.rectangle(body.x, body.y, body.width, body.height, body.options))
+                World.add(
+                    room.physics.engine.world,
+                    Bodies.rectangle(body.x, body.y, body.width, body.height, body.options)
+                )
                 break
             case 'circle':
-                World.add(room.physics.engine.world, Bodies.circle(body.x, body.y, body.radius, body.options))
+                World.add(
+                    room.physics.engine.world,
+                    Bodies.circle(body.x, body.y, body.radius, body.options)
+                )
                 break
             case 'polygon':
-                World.add(room.physics.engine.world, Bodies.polygon(body.x, body.y, body.sides, body.radius, body.options))
+                World.add(
+                    room.physics.engine.world,
+                    Bodies.polygon(body.x, body.y, body.sides, body.radius, body.options)
+                )
                 break
             default:
                 logger.error({ shape: body.shape }, 'UNKNOWN body shape')
@@ -56,7 +67,11 @@ export const buildArena = (room, index) => {
 }
 
 export const addPlayer = (room, id, x, y, color, eyes, mouth, username) => {
-    const ball = Bodies.circle(x, y, BALL_RADIUS, { restitution: 1, frictionAir: 0.0005, friction: 0 })
+    const ball = Bodies.circle(x, y, BALL_RADIUS, {
+        restitution: 1,
+        frictionAir: 0.0005,
+        friction: 0,
+    })
     ball.player = id
     World.add(room.physics.engine.world, ball)
 
@@ -68,7 +83,7 @@ export const addPlayer = (room, id, x, y, color, eyes, mouth, username) => {
         username,
         ball,
         dead: true,
-        canJump: false
+        canJump: false,
     })
 
     killPlayer(room, id)
@@ -148,7 +163,11 @@ export const applyInput = (room, id, x, y) => {
     const ball = player.ball
     if (!ball) throw new AppError('Player does not exist', 'player_not_found')
 
-    if (!(typeof x === 'number' && Number.isFinite(x)) || !(typeof y === 'number' && Number.isFinite(x))) throw new AppError('Invalid x and or y values', 'invalid_input')
+    if (
+        !(typeof x === 'number' && Number.isFinite(x)) ||
+        !(typeof y === 'number' && Number.isFinite(x))
+    )
+        throw new AppError('Invalid x and or y values', 'invalid_input')
 
     if (x === 0 && y === 0) return
 
@@ -157,9 +176,8 @@ export const applyInput = (room, id, x, y) => {
 
     Body.applyForce(ball, ball.position, {
         x: x * 0.00125,
-        y: y * 0.001
+        y: y * 0.001,
     })
-
 }
 
 export const applyMove = (room, id, move) => {
@@ -170,11 +188,10 @@ export const applyMove = (room, id, move) => {
     if (move === 'jump' && player.canJump && Math.abs(ball.velocity.y) < 25) {
         Body.applyForce(ball, ball.position, {
             x: 0,
-            y: -.125
+            y: -0.125,
         })
         player.canJump = false
-    }
-    else if (move !== 'jump') throw new AppError(`Invalid move: ${move}`, 'invalid_input')
+    } else if (move !== 'jump') throw new AppError(`Invalid move: ${move}`, 'invalid_input')
 }
 
 export const update = (room) => {

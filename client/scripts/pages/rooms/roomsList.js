@@ -5,7 +5,7 @@ const roomsList = document.querySelector('ul#rooms-list')
 
 async function displayRooms() {
     if (!localStorage.getItem('room') && !roomsList.querySelector('form')) {
-        const res = await fetch(window.location.protocol + '//' + API_URL + '/rooms')
+        const res = await fetch(`${window.location.protocol}//${API_URL}/rooms`)
 
         if (!res.ok) {
             roomsList.innerHTML = 'Failed to reach server'
@@ -24,7 +24,7 @@ async function displayRooms() {
 
             roomElement.className = 'room'
             roomElement.innerHTML = `
-                <p class="room-name">${data[i].name}</p><p class="room-player-count">${data[i].playerCount + ' ' + (data[i].playerCount === 1 ? 'players' : 'player')}</p>
+                <p class="room-name">${data[i].name}</p><p class="room-player-count">${`${data[i].playerCount} ${data[i].playerCount === 1 ? 'players' : 'player'}`}</p>
             `
             roomElement.onclick = () => {
                 if (data[i].hasPassword) {
@@ -35,15 +35,14 @@ async function displayRooms() {
                     <input type="submit" value="Join room">
                     `
                     form.addEventListener('submit', (e) => {
-                        e.preventDefault()  // stop page reload
+                        e.preventDefault() // stop page reload
                         const password = e.target.password.value || null
                         joinRoom(data[i].id, null, password)
                     })
 
                     roomElement.appendChild(form)
-                    roomElement.onclick = () => { }
-                }
-                else joinRoom(data[i].id)
+                    roomElement.onclick = () => {}
+                } else joinRoom(data[i].id)
             }
 
             roomsList.appendChild(roomElement)

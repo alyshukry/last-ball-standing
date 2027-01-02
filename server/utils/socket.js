@@ -13,6 +13,5 @@ export const parse = (data) => {
 
 export const broadcastToRoom = (roomId, data) => {
     for (const client of getSocketServer().clients)
-        if (client.room === roomId)
-            client.send(JSON.stringify(data))
+        if (client.room === roomId) client.send(JSON.stringify(data))
 }

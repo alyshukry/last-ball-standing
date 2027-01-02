@@ -3,23 +3,33 @@ import { API_URL } from './main.js'
 
 export let ws
 
-export const connectToRoom = (room, token = null, password = null, color, eyes, mouth, username) => {
+export const connectToRoom = (
+    room,
+    token = null,
+    password = null,
+    color,
+    eyes,
+    mouth,
+    username
+) => {
     return new Promise((resolve, reject) => {
         const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-        ws = new WebSocket(wsProtocol + '//' + API_URL)
+        ws = new WebSocket(`${wsProtocol}//${API_URL}`)
         setUpWs(ws)
 
         ws.onopen = () => {
-            ws.send(JSON.stringify({
-                type: 'join_room',
-                room,
-                token,
-                password,
-                color,
-                eyes,
-                mouth,
-                username
-            }))
+            ws.send(
+                JSON.stringify({
+                    type: 'join_room',
+                    room,
+                    token,
+                    password,
+                    color,
+                    eyes,
+                    mouth,
+                    username,
+                })
+            )
             resolve(true)
         }
 
@@ -27,7 +37,6 @@ export const connectToRoom = (room, token = null, password = null, color, eyes, 
             reject(new Error('Could not connect'))
         }
     })
-
 }
 
 const setUpWs = (ws) => {
@@ -38,4 +47,6 @@ const setUpWs = (ws) => {
     }
 }
 
-on('error', (e) => { console.log(e) })
+on('error', (e) => {
+    console.log(e)
+})

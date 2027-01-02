@@ -1,4 +1,4 @@
-import { renderHtmlBall, AVATAR_EYES, AVATAR_MOUTHS, SPRITE_SIZE } from '../../main.js'
+import { AVATAR_EYES, AVATAR_MOUTHS, renderHtmlBall, SPRITE_SIZE } from '../../main.js'
 import { randomIndex } from '../../utils.js'
 
 const BANNER_BALL_COUNT = 9
@@ -11,7 +11,12 @@ const renderRandomBall = (ball, color, size) => {
     renderHtmlBall(ball, color, randomIndex(AVATAR_EYES), randomIndex(AVATAR_MOUTHS), size)
 }
 
-const createBannerBalls = (container, count, size = `${SPRITE_SIZE}px`, colors = DEFAULT_BANNER_COLORS) => {
+const createBannerBalls = (
+    container,
+    count,
+    size = `${SPRITE_SIZE}px`,
+    colors = DEFAULT_BANNER_COLORS
+) => {
     container.replaceChildren()
 
     for (let i = 0; i < count; i++) {
@@ -41,9 +46,18 @@ export const initBanner = () => {
         lastBannerKey = key
 
         if (compact) {
-            createBannerBalls(banner.querySelector('#single-banner-ball-container'), 1, `${size}px`, [5])
+            createBannerBalls(
+                banner.querySelector('#single-banner-ball-container'),
+                1,
+                `${size}px`,
+                [5]
+            )
         } else {
-            createBannerBalls(banner.querySelector('#banner-balls-container'), BANNER_BALL_COUNT, `${size}px`)
+            createBannerBalls(
+                banner.querySelector('#banner-balls-container'),
+                BANNER_BALL_COUNT,
+                `${size}px`
+            )
         }
     }
 

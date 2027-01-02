@@ -14,13 +14,13 @@ const startGameCountdown = (duration) => {
     clearInterval(countdownInterval)
 
     let remaining = Math.max(0, Math.floor(duration))
-    countdownElement.innerText = `Starting game in ${remaining.toString()} seconds...`
+    countdownElement.textContent = `Starting game in ${remaining.toString()} seconds...`
 
     if (remaining <= 0) return
 
     countdownInterval = setInterval(() => {
         remaining -= 1
-        countdownElement.innerText = `Starting game in ${remaining.toString()} seconds...`
+        countdownElement.textContent = `Starting game in ${remaining.toString()} seconds...`
 
         if (remaining <= 0) {
             clearInterval(countdownInterval)
@@ -45,10 +45,12 @@ const renderPlayers = () => {
 
         if (li.dataset.userId !== state.myId)
             li.addEventListener('click', () => {
-                ws.send(JSON.stringify({
-                    type: 'kick_player',
-                    player: id
-                }))
+                ws.send(
+                    JSON.stringify({
+                        type: 'kick_player',
+                        player: id,
+                    })
+                )
             })
     }
 }
@@ -73,7 +75,7 @@ export const initLobby = () => {
     on('player_left', renderPlayers)
 
     on('back_to_lobby', () => {
-        if (countdownElement) countdownElement.innerText = 'Waiting for owner to start...'
+        if (countdownElement) countdownElement.textContent = 'Waiting for owner to start...'
         showView('lobby')
         renderPlayers()
     })

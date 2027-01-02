@@ -1,47 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Last Ball Standing!</title>
+        <link rel="stylesheet" href="./styles/main.css">
+        <link rel="stylesheet" href="./styles/game.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap"
+            rel="stylesheet"
+        >
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last Ball Standing!</title>
-    <link rel="stylesheet" href="./styles/main.css">
-    <link rel="stylesheet" href="./styles/game.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap" rel="stylesheet">
-</head>
-
-<body>
-    <main class="hidden" id="lobby">
-        <ul id="players-list"></ul>
-        <p id="start-game-countdown">Waiting for owner to start...</p>
-        <button id="start-game" class="hidden">Start game</button>
-    </main>
-    <main class="hidden" id="game">
-        <div id="win-screen" class="hidden">
-            <div id="winner-avatar"></div>
-            <h1 id="winner-username"></h1>
-            <ul id="player-wins"></ul>
-            <button id="return-to-lobby" class="hidden">Return room to lobby</button>
-        </div>
-        <canvas id="game-canvas" width="1500" height="750"></canvas>
-        <div id="touch-controls" class="hidden">
-            <div id="dpad">
-                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move up-left" draggable="false" class="control-button" data-x="-1" data-y="-1" style="transform: rotate(-90deg)">
-                <img src="./assets/touch_control_arrow_straight.png" alt="Move up" draggable="false" class="control-button" data-x="0" data-y="-1">
-                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move up-right" draggable="false" class="control-button" data-x="1" data-y="-1">
-                <img src="./assets/touch_control_arrow_straight.png" alt="Move left" draggable="false" class="control-button" data-x="-1" data-y="0" style="transform: rotate(-90deg)">
-                <span></span>
-                <img src="./assets/touch_control_arrow_straight.png" alt="Move right" draggable="false" class="control-button" data-x="1" data-y="0" style="transform: rotate(90deg)">
-                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move down-left" draggable="false" class="control-button" data-x="-1" data-y="1" style="transform: rotate(180deg)">
-                <img src="./assets/touch_control_arrow_straight.png" alt="Move down" draggable="false" class="control-button" data-x="0" data-y="1" style="transform: rotate(180deg)">
-                <img src="./assets/touch_control_arrow_diagonal.png" alt="Move down-right" draggable="false" class="control-button" data-x="1" data-y="1" style="transform: rotate(90deg)">
+    <body>
+        <main class="hidden" id="lobby">
+            <ul id="players-list"></ul>
+            <p id="start-game-countdown">Waiting for owner to start...</p>
+            <button type="button" id="start-game" class="hidden">Start game</button>
+        </main>
+        <main class="hidden" id="game">
+            <div id="win-screen" class="hidden">
+                <div id="winner-avatar"></div>
+                <h1 id="winner-username">Winner</h1>
+                <ul id="player-wins"></ul>
+                <button type="button" id="return-to-lobby" class="hidden">
+                    Return room to lobby
+                </button>
             </div>
-            <span id="jump-control" class="control-button"><p>jump</p></span>
-        </div>
-    </main>
-    <script src="./scripts/pages/game/main.js" type="module"></script>
-</body>
-
+            <canvas id="game-canvas" width="1500" height="750"></canvas>
+            <div id="touch-controls" class="hidden">
+                <div id="dpad">
+                    <img
+                        src="./assets/touch_control_arrow_diagonal.png"
+                        alt="Move up-left"
+                        draggable="false"
+                        class="control-button"
+                        data-x="-1"
+                        data-y="-1"
+                        style="transform: rotate(-90deg);"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_straight.png"
+                        alt="Move up"
+                        draggable="false"
+                        class="control-button"
+                        data-x="0"
+                        data-y="-1"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_diagonal.png"
+                        alt="Move up-right"
+                        draggable="false"
+                        class="control-button"
+                        data-x="1"
+                        data-y="-1"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_straight.png"
+                        alt="Move left"
+                        draggable="false"
+                        class="control-button"
+                        data-x="-1"
+                        data-y="0"
+                        style="transform: rotate(-90deg);"
+                    >
+                    <span></span>
+                    <img
+                        src="./assets/touch_control_arrow_straight.png"
+                        alt="Move right"
+                        draggable="false"
+                        class="control-button"
+                        data-x="1"
+                        data-y="0"
+                        style="transform: rotate(90deg);"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_diagonal.png"
+                        alt="Move down-left"
+                        draggable="false"
+                        class="control-button"
+                        data-x="-1"
+                        data-y="1"
+                        style="transform: rotate(180deg);"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_straight.png"
+                        alt="Move down"
+                        draggable="false"
+                        class="control-button"
+                        data-x="0"
+                        data-y="1"
+                        style="transform: rotate(180deg);"
+                    >
+                    <img
+                        src="./assets/touch_control_arrow_diagonal.png"
+                        alt="Move down-right"
+                        draggable="false"
+                        class="control-button"
+                        data-x="1"
+                        data-y="1"
+                        style="transform: rotate(90deg);"
+                    >
+                </div>
+                <span id="jump-control" class="control-button"><p>jump</p></span>
+            </div>
+        </main>
+        <script src="./scripts/pages/game/main.js" type="module"></script>
+    </body>
 </html>
