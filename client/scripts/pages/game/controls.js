@@ -27,6 +27,12 @@ export const initControls = () => {
     initDpad()
     initJump()
     if (isMobileOS()) document.querySelector('#touch-controls').classList.remove('hidden')
+        
+    for (const el of document.querySelectorAll('#touch-controls, canvas')) {
+        for (const type of ['touchstart', 'touchend']) {
+            el.addEventListener(type, e => e.preventDefault(), { passive: false });
+        }
+    }
 }
 
 const initDpad = () => {
